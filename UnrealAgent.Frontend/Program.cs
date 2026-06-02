@@ -1,6 +1,9 @@
 using Anthropic.Models.Messages;
 using Microsoft.Extensions.DependencyInjection;
 using UnrealAgent.Backend.Auth;
+using UnrealAgent.Backend.Conversation;
+using UnrealAgent.Backend.Core;
+using Block = UnrealAgent.Backend.Core.Block;
 
 ServiceCollection Services = new ServiceCollection();
 Services.AddSingleton<AuthConfig>();
@@ -36,21 +39,51 @@ while (true)
     if (Input.Equals("exit", StringComparison.OrdinalIgnoreCase)) 
         break;
 
-    var Parameters = new MessageCreateParams
+    MessageCreateParams Parameters = new MessageCreateParams
     {
-        Model = "claude-opus-4-8",
+        //4-8은 thinking를 안보여준다....
+        Model = "claude-opus-4-6",
         MaxTokens = 1024,
-        Messages = [new() { Role = Role.User, Content = Input }]
+        Messages = [new() { Role = Role.User, Content = Input }],
+        //Thinking을 설정안해주면 Thinking이 안옴
+        Thinking = new ThinkingConfigAdaptive(),
+        OutputConfig = new OutputConfig()
+        {
+            Effort = Effort.High
+        }
     };
 
-    //Create 함수는 메세지가 완성될때까지 
+    ApiStreamSpan Span = new ApiStreamSpan();
     await foreach (RawMessageStreamEvent Event in Auth.Client!.Messages.CreateStreaming(Parameters))
     {
-        if (Event.TryPickContentBlockDelta(out RawContentBlockDeltaEvent? delta) && delta.Delta.TryPickText(out TextDelta? text))
+        switch (Span.Process(Event))
         {
-            Console.Write(text.Text);
+            case ChatEvent.Thinking Think:
+                Console.Write(Think.Content);
+                break;
+            
+            case ChatEvent.Text Txt:
+                Console.Write(Txt.Content);
+                break;
         }
     }
     
     Console.WriteLine();
+
+    Console.WriteLine("\n--- 완료된 블록 ---");
+    foreach (Block B in Span.Blocks)
+    {
+        switch (B)
+        {
+            case Block.Thinking T:
+                Console.WriteLine($"Thinking : {T.Content} {T.Signature}");
+                break;
+            
+            case Block.Text T:
+                Console.WriteLine($"Text : {T.Content}");
+                break;
+        }
+    }
+
+    Console.WriteLine(Span.FinalStopReason);
 }
