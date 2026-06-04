@@ -35,6 +35,7 @@ public sealed class PromptBuilder
         //4-8은 thinking를 안보여준다....
         Model = "claude-opus-4-6",
         MaxTokens = 1024,
+        CacheControl = new CacheControlEphemeral(),
         //시스템 메세지코드
         System = new List<TextBlockParam>
         {
