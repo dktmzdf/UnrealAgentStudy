@@ -1,15 +1,17 @@
 using Anthropic.Models.Messages;
 using Microsoft.Extensions.DependencyInjection;
+using UnrealAgent.Backend.Agent;
 using UnrealAgent.Backend.Auth;
 using UnrealAgent.Backend.Conversation;
 using UnrealAgent.Backend.Core;
-using Block = UnrealAgent.Backend.Core.Block;
 
 ServiceCollection Services = new ServiceCollection();
 Services.AddSingleton<AuthConfig>();
+Services.AddSingleton<AgentSession>();
 
 ServiceProvider Provider = Services.BuildServiceProvider();
 AuthConfig Auth = Provider.GetRequiredService<AuthConfig>();
+AgentSession AgentSession = Provider.GetRequiredService<AgentSession>();
 
 Auth.Load();
 
@@ -28,23 +30,31 @@ if (!Auth.IsApiKeyConfigured())
     Console.WriteLine("API Key 저장 완료!");
 }
 
+// 대화 루프
 while (true)
 {
+    // 사용자 입력 대기
     Console.Write("\n> ");
     string? Input = Console.ReadLine();
 
-    if (string.IsNullOrWhiteSpace(Input)) 
+    if (string.IsNullOrWhiteSpace(Input))
         continue;
-    
-    if (Input.Equals("exit", StringComparison.OrdinalIgnoreCase)) 
+
+    if (Input.Equals("exit", StringComparison.OrdinalIgnoreCase))
         break;
 
+    // 대화 히스토리에 사용자 입력 추가
+    MessageSpan CurrentMessageSpan = AgentSession.Conversation.AddMessageSpan(Input);
+
+    // API 요청 파라미터 구성
     MessageCreateParams Parameters = new MessageCreateParams
     {
         //4-8은 thinking를 안보여준다....
         Model = "claude-opus-4-6",
         MaxTokens = 1024,
-        Messages = [new() { Role = Role.User, Content = Input }],
+        //세션에서 메세지를 게속 만들어짐
+        //방금 사용자가 물어본 내용까지 포함되어 있음
+        Messages = AgentSession.Conversation.ToAnthropicMessages(),
         //Thinking을 설정안해주면 Thinking이 안옴
         Thinking = new ThinkingConfigAdaptive(),
         OutputConfig = new OutputConfig()
@@ -52,38 +62,32 @@ while (true)
             Effort = Effort.High
         }
     };
-
-    ApiStreamSpan Span = new ApiStreamSpan();
+ 
+    // 스트리밍 응답 수신 및 출력
+    ApiStreamSpan ApiStreamSpan = new ApiStreamSpan();
     await foreach (RawMessageStreamEvent Event in Auth.Client!.Messages.CreateStreaming(Parameters))
     {
-        switch (Span.Process(Event))
+        switch (ApiStreamSpan.Process(Event))
         {
             case ChatEvent.Thinking Think:
                 Console.Write(Think.Content);
                 break;
-            
+
             case ChatEvent.Text Txt:
                 Console.Write(Txt.Content);
                 break;
         }
     }
-    
-    Console.WriteLine();
 
-    Console.WriteLine("\n--- 완료된 블록 ---");
-    foreach (Block B in Span.Blocks)
+    // 완료된 응답을 대화 히스토리에 저장
+    switch (ApiStreamSpan.Complete())
     {
-        switch (B)
+        case ApiStreamSpan.Result.EndSpan { CompletedSpan: { } AssistantSpan }:
         {
-            case Block.Thinking T:
-                Console.WriteLine($"Thinking : {T.Content} {T.Signature}");
-                break;
-            
-            case Block.Text T:
-                Console.WriteLine($"Text : {T.Content}");
-                break;
+            CurrentMessageSpan.AssistantSpans.Add(AssistantSpan);
+            break;
         }
     }
 
-    Console.WriteLine(Span.FinalStopReason);
+    Console.WriteLine();
 }
