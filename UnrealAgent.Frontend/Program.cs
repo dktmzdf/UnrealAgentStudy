@@ -4,14 +4,17 @@ using UnrealAgent.Backend.Agent;
 using UnrealAgent.Backend.Auth;
 using UnrealAgent.Backend.Conversation;
 using UnrealAgent.Backend.Core;
+using UnrealAgent.Backend.Prompt;
 
 ServiceCollection Services = new ServiceCollection();
 Services.AddSingleton<AuthConfig>();
 Services.AddSingleton<AgentSession>();
+Services.AddSingleton<PromptBuilder>();
 
-ServiceProvider Provider = Services.BuildServiceProvider();
-AuthConfig Auth = Provider.GetRequiredService<AuthConfig>();
-AgentSession AgentSession = Provider.GetRequiredService<AgentSession>();
+var Provider = Services.BuildServiceProvider();
+var Auth = Provider.GetRequiredService<AuthConfig>();
+var AgentSession = Provider.GetRequiredService<AgentSession>();
+var PromptBuilder = Provider.GetRequiredService<PromptBuilder>();
 
 Auth.Load();
 
@@ -47,22 +50,8 @@ while (true)
     MessageSpan CurrentMessageSpan = AgentSession.Conversation.AddMessageSpan(Input);
 
     // API 요청 파라미터 구성
-    MessageCreateParams Parameters = new MessageCreateParams
-    {
-        //4-8은 thinking를 안보여준다....
-        Model = "claude-opus-4-6",
-        MaxTokens = 1024,
-        //세션에서 메세지를 게속 만들어짐
-        //방금 사용자가 물어본 내용까지 포함되어 있음
-        Messages = AgentSession.Conversation.ToAnthropicMessages(),
-        //Thinking을 설정안해주면 Thinking이 안옴
-        Thinking = new ThinkingConfigAdaptive(),
-        OutputConfig = new OutputConfig()
-        {
-            Effort = Effort.High
-        }
-    };
- 
+    MessageCreateParams Parameters = PromptBuilder.Build(AgentSession);
+
     // 스트리밍 응답 수신 및 출력
     ApiStreamSpan ApiStreamSpan = new ApiStreamSpan();
     await foreach (RawMessageStreamEvent Event in Auth.Client!.Messages.CreateStreaming(Parameters))
