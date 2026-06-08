@@ -5,16 +5,32 @@ using UnrealAgent.Backend.Auth;
 using UnrealAgent.Backend.Conversation;
 using UnrealAgent.Backend.Core;
 using UnrealAgent.Backend.Prompt;
+using UnrealAgent.Backend.Tool;
+using UnrealAgent.Backend.Tool.Tools;
 
 ServiceCollection Services = new ServiceCollection();
+
+// ── Auth 모듈 ──
 Services.AddSingleton<AuthConfig>();
+
+// ── Agent 모듈 (에이전트 루프 + 세션) ──
 Services.AddSingleton<AgentSession>();
+
+// ── Runtime 모듈 ──
 Services.AddSingleton<PromptBuilder>();
 
+// ── Tool 모듈 ──
+Services.AddSingleton<ToolRegistry>();
+
 var Provider = Services.BuildServiceProvider();
+
 var Auth = Provider.GetRequiredService<AuthConfig>();
 var AgentSession = Provider.GetRequiredService<AgentSession>();
 var PromptBuilder = Provider.GetRequiredService<PromptBuilder>();
+
+//한번은 DiscoverTools를 실행해야 프로젝트에 툴을 등록해서 쓸수있음(Assembly는 클래스라고보면됨)
+//따라서 툴을 너무 남발해서 만들면 초기에 부하가 너무 심해지니 주의할것
+Provider.GetRequiredService<ToolRegistry>().DiscoverTools(typeof(WebSearch).Assembly);
 
 Auth.Load();
 
