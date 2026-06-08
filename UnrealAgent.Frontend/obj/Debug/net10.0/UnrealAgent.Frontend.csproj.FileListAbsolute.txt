@@ -33,3 +33,5 @@
 /Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/obj/Debug/net10.0/UnrealAgent.Frontend.genruntimeconfig.cache
 /Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/obj/Debug/net10.0/ref/UnrealAgent.Frontend.dll
 /Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/obj/Debug/net10.0/UnrealAgent.Frontend.sourcelink.json
+/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/bin/Debug/net10.0/HtmlAgilityPack.dll
+/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/bin/Debug/net10.0/ReverseMarkdown.dll

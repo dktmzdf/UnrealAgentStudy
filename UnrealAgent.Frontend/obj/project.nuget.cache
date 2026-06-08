@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "SeOam4sDyAw=",
+  "dgSpecHash": "UE2GaO52bck=",
   "success": true,
   "projectFilePath": "/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UnrealAgent.Frontend.csproj",
   "expectedPackageFiles": [
     "/Users/parkkujin/.nuget/packages/anthropic/12.8.0/anthropic.12.8.0.nupkg.sha512",
+    "/Users/parkkujin/.nuget/packages/htmlagilitypack/1.12.4/htmlagilitypack.1.12.4.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.ai.abstractions/10.2.0/microsoft.extensions.ai.abstractions.10.2.0.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.configuration/11.0.0-preview.1.26104.118/microsoft.extensions.configuration.11.0.0-preview.1.26104.118.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.configuration.abstractions/11.0.0-preview.1.26104.118/microsoft.extensions.configuration.abstractions.11.0.0-preview.1.26104.118.nupkg.sha512",
@@ -19,6 +20,7 @@
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.options/11.0.0-preview.1.26104.118/microsoft.extensions.options.11.0.0-preview.1.26104.118.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.options.configurationextensions/11.0.0-preview.1.26104.118/microsoft.extensions.options.configurationextensions.11.0.0-preview.1.26104.118.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.primitives/11.0.0-preview.1.26104.118/microsoft.extensions.primitives.11.0.0-preview.1.26104.118.nupkg.sha512",
+    "/Users/parkkujin/.nuget/packages/reversemarkdown/5.2.0/reversemarkdown.5.2.0.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0-preview.1.26104.118/system.diagnostics.diagnosticsource.11.0.0-preview.1.26104.118.nupkg.sha512"
   ],
   "logs": []

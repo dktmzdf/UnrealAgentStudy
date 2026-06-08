@@ -57,6 +57,10 @@
             "Microsoft.Extensions.Http": {
               "target": "Package",
               "version": "[11.0.0-preview.1.26104.118, )"
+            },
+            "ReverseMarkdown": {
+              "target": "Package",
+              "version": "[5.2.0, )"
             }
           },
           "imports": [

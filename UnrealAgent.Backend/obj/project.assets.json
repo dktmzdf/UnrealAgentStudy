@@ -18,6 +18,19 @@
           }
         }
       },
+      "HtmlAgilityPack/1.12.4": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/HtmlAgilityPack.dll": {
+            "related": ".deps.json;.pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/HtmlAgilityPack.dll": {
+            "related": ".deps.json;.pdb;.xml"
+          }
+        }
+      },
       "Microsoft.Extensions.AI.Abstractions/10.2.0": {
         "type": "package",
         "compile": {
@@ -291,6 +304,18 @@
           "buildTransitive/net10.0/_._": {}
         }
       },
+      "ReverseMarkdown/5.2.0": {
+        "type": "package",
+        "dependencies": {
+          "HtmlAgilityPack": "1.12.4"
+        },
+        "compile": {
+          "lib/net10.0/ReverseMarkdown.dll": {}
+        },
+        "runtime": {
+          "lib/net10.0/ReverseMarkdown.dll": {}
+        }
+      },
       "System.Diagnostics.DiagnosticSource/11.0.0-preview.1.26104.118": {
         "type": "package",
         "compile": {
@@ -327,6 +352,51 @@
         "lib/netstandard2.0/Anthropic.dll",
         "lib/netstandard2.0/Anthropic.xml",
         "logo.png"
+      ]
+    },
+    "HtmlAgilityPack/1.12.4": {
+      "sha512": "ljqvBabvFwKoLniuoQKO8b5bJfJweKLs4fUNS/V5dsvpo0A8MlJqxxn9XVmP2DaskbUXty6IYaWAi1SArGIMeQ==",
+      "type": "package",
+      "path": "htmlagilitypack/1.12.4",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "htmlagilitypack.1.12.4.nupkg.sha512",
+        "htmlagilitypack.nuspec",
+        "lib/Net35/HtmlAgilityPack.dll",
+        "lib/Net35/HtmlAgilityPack.pdb",
+        "lib/Net35/HtmlAgilityPack.xml",
+        "lib/Net40-client/HtmlAgilityPack.dll",
+        "lib/Net40-client/HtmlAgilityPack.pdb",
+        "lib/Net40-client/HtmlAgilityPack.xml",
+        "lib/Net40/HtmlAgilityPack.XML",
+        "lib/Net40/HtmlAgilityPack.dll",
+        "lib/Net40/HtmlAgilityPack.pdb",
+        "lib/Net45/HtmlAgilityPack.XML",
+        "lib/Net45/HtmlAgilityPack.dll",
+        "lib/Net45/HtmlAgilityPack.pdb",
+        "lib/NetCore45/HtmlAgilityPack.XML",
+        "lib/NetCore45/HtmlAgilityPack.dll",
+        "lib/NetCore45/HtmlAgilityPack.pdb",
+        "lib/net7.0/HtmlAgilityPack.deps.json",
+        "lib/net7.0/HtmlAgilityPack.dll",
+        "lib/net7.0/HtmlAgilityPack.pdb",
+        "lib/net7.0/HtmlAgilityPack.xml",
+        "lib/netstandard2.0/HtmlAgilityPack.deps.json",
+        "lib/netstandard2.0/HtmlAgilityPack.dll",
+        "lib/netstandard2.0/HtmlAgilityPack.pdb",
+        "lib/netstandard2.0/HtmlAgilityPack.xml",
+        "lib/portable-net45+netcore45+wp8+MonoAndroid+MonoTouch/HtmlAgilityPack.XML",
+        "lib/portable-net45+netcore45+wp8+MonoAndroid+MonoTouch/HtmlAgilityPack.dll",
+        "lib/portable-net45+netcore45+wp8+MonoAndroid+MonoTouch/HtmlAgilityPack.pdb",
+        "lib/portable-net45+netcore45+wpa81+wp8+MonoAndroid+MonoTouch/HtmlAgilityPack.XML",
+        "lib/portable-net45+netcore45+wpa81+wp8+MonoAndroid+MonoTouch/HtmlAgilityPack.dll",
+        "lib/portable-net45+netcore45+wpa81+wp8+MonoAndroid+MonoTouch/HtmlAgilityPack.pdb",
+        "lib/uap10.0/HtmlAgilityPack.XML",
+        "lib/uap10.0/HtmlAgilityPack.dll",
+        "lib/uap10.0/HtmlAgilityPack.pdb",
+        "lib/uap10.0/HtmlAgilityPack.pri",
+        "readme.md"
       ]
     },
     "Microsoft.Extensions.AI.Abstractions/10.2.0": {
@@ -778,6 +848,20 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "ReverseMarkdown/5.2.0": {
+      "sha512": "t0+rktAmCtUM0uxiY7wOZ5xtgFXINfHAEIaMxGAK1WOY3tvCZ3Ydl8aUpJ5i9hNqmI2TvN3Wg4ONygzPmmMyeA==",
+      "type": "package",
+      "path": "reversemarkdown/5.2.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net10.0/ReverseMarkdown.dll",
+        "lib/net8.0/ReverseMarkdown.dll",
+        "lib/net9.0/ReverseMarkdown.dll",
+        "reversemarkdown.5.2.0.nupkg.sha512",
+        "reversemarkdown.nuspec"
+      ]
+    },
     "System.Diagnostics.DiagnosticSource/11.0.0-preview.1.26104.118": {
       "sha512": "2extbTZVrDGCBARxtzXx1RYoFVCGrOG8R5L7ax6Ls9NILTj8nEz59MZD5Qe1zIkTPm4pFOyE0EvOITa0EoxQ7A==",
       "type": "package",
@@ -809,7 +893,8 @@
     "net10.0": [
       "Anthropic >= 12.8.0",
       "Microsoft.Extensions.DependencyInjection >= 11.0.0-preview.1.26104.118",
-      "Microsoft.Extensions.Http >= 11.0.0-preview.1.26104.118"
+      "Microsoft.Extensions.Http >= 11.0.0-preview.1.26104.118",
+      "ReverseMarkdown >= 5.2.0"
     ]
   },
   "packageFolders": {
@@ -868,6 +953,10 @@
           "Microsoft.Extensions.Http": {
             "target": "Package",
             "version": "[11.0.0-preview.1.26104.118, )"
+          },
+          "ReverseMarkdown": {
+            "target": "Package",
+            "version": "[5.2.0, )"
           }
         },
         "imports": [

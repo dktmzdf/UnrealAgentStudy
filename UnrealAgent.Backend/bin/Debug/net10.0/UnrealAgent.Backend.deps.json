@@ -10,7 +10,8 @@
         "dependencies": {
           "Anthropic": "12.8.0",
           "Microsoft.Extensions.DependencyInjection": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Http": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.Http": "11.0.0-preview.1.26104.118",
+          "ReverseMarkdown": "5.2.0"
         },
         "runtime": {
           "UnrealAgent.Backend.dll": {}
@@ -24,6 +25,14 @@
           "lib/net9.0/Anthropic.dll": {
             "assemblyVersion": "12.8.0.0",
             "fileVersion": "12.8.0.0"
+          }
+        }
+      },
+      "HtmlAgilityPack/1.12.4": {
+        "runtime": {
+          "lib/net7.0/HtmlAgilityPack.dll": {
+            "assemblyVersion": "1.12.4.0",
+            "fileVersion": "1.12.4.0"
           }
         }
       },
@@ -191,6 +200,17 @@
           }
         }
       },
+      "ReverseMarkdown/5.2.0": {
+        "dependencies": {
+          "HtmlAgilityPack": "1.12.4"
+        },
+        "runtime": {
+          "lib/net10.0/ReverseMarkdown.dll": {
+            "assemblyVersion": "5.2.0.0",
+            "fileVersion": "5.2.0.0"
+          }
+        }
+      },
       "System.Diagnostics.DiagnosticSource/11.0.0-preview.1.26104.118": {
         "runtime": {
           "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
@@ -213,6 +233,13 @@
       "sha512": "sha512-ruR9/PYqmhxY053VqwQCHuy7CMmY3t2Vh/xAyp9pdC8D0tsj6rn+asM+zrlmr5O9CUStpxP55QVvCNQnOVxggg==",
       "path": "anthropic/12.8.0",
       "hashPath": "anthropic.12.8.0.nupkg.sha512"
+    },
+    "HtmlAgilityPack/1.12.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ljqvBabvFwKoLniuoQKO8b5bJfJweKLs4fUNS/V5dsvpo0A8MlJqxxn9XVmP2DaskbUXty6IYaWAi1SArGIMeQ==",
+      "path": "htmlagilitypack/1.12.4",
+      "hashPath": "htmlagilitypack.1.12.4.nupkg.sha512"
     },
     "Microsoft.Extensions.AI.Abstractions/10.2.0": {
       "type": "package",
@@ -311,6 +338,13 @@
       "sha512": "sha512-AUUt0ofZsfRlvFQykBCgJk0CYHz4kniKlfZ6xre/rcVVIEQDyOjNdfmp+5QLbUCenMZx2De9LadfEH18znmpxw==",
       "path": "microsoft.extensions.primitives/11.0.0-preview.1.26104.118",
       "hashPath": "microsoft.extensions.primitives.11.0.0-preview.1.26104.118.nupkg.sha512"
+    },
+    "ReverseMarkdown/5.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-t0+rktAmCtUM0uxiY7wOZ5xtgFXINfHAEIaMxGAK1WOY3tvCZ3Ydl8aUpJ5i9hNqmI2TvN3Wg4ONygzPmmMyeA==",
+      "path": "reversemarkdown/5.2.0",
+      "hashPath": "reversemarkdown.5.2.0.nupkg.sha512"
     },
     "System.Diagnostics.DiagnosticSource/11.0.0-preview.1.26104.118": {
       "type": "package",

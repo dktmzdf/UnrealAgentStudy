@@ -11,6 +11,10 @@ using Block = UnrealAgent.Backend.Core.Block;
 
 ServiceCollection Services = new ServiceCollection();
 
+//named client를 등록하는 코드다.
+//HttpClient를 직접 new 하면 소켓 고갈(socket exhaustion) 문제가 생길 수 있다. 팩토리는 내부 HttpMessageHandler를 풀링·재사용해서 이 문제를 막는다. Named client은 용도별로 다른 설정(헤더, 핸들러, Polly 정책 등)을 분리하고 싶을 때 쓴다.
+Services.AddHttpClient("WebFetch");
+
 // ── Auth 모듈 ──
 Services.AddSingleton<AuthConfig>();
 
@@ -95,6 +99,7 @@ while (true)
             case ApiStreamSpan.Result.EndSpan { CompletedSpan: { } AssistantSpan }:
             {
                 CurrentMessageSpan.AssistantSpans.Add(AssistantSpan);
+                //도구 사용이 아니면 사용자 입력대기로 감
                 bContinue = false;
                 
                 break;
