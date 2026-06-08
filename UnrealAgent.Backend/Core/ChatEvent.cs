@@ -11,6 +11,13 @@ public abstract record ChatEvent
     /// <summary>Claude의 사고 과정(Extended Thinking) 응답입니다.</summary>
     public sealed record Thinking(string Content) : ChatEvent;
     
+    //도구가 언제 시작됬는지 알수있어야 편함 끝도 마찬가지
+    /// <summary>도구 실행 시작입니다.</summary>
+    public sealed record ToolStart(string ToolUseId, string Name, string Input) : ChatEvent;
+    
+    /// <summary>도구 실행 결과입니다.</summary>
+    public sealed record ToolEnd(string ToolUseId, string Name, string Result) : ChatEvent;
+    
     /// <summary>스트림 종료입니다.</summary>
     public sealed record Done : ChatEvent;
 }

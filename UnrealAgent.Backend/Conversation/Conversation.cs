@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Anthropic.Models.Messages;
 using Block = UnrealAgent.Backend.Core.Block;
 
@@ -42,7 +43,13 @@ public class Conversation
             // Assistant 메세지 입니다.
             foreach (AssistantSpan Span in MessageSpan.AssistantSpans)
             {
+                // Assistant 대답
                 Messages.Add(ConvertAssistantBlocks(Span.AssistantBlocks));
+                
+                // Assistant 도구 실행 결과
+                //user 메세지로 취급됨
+                if (Span.ToolExecutions.Count > 0)
+                    Messages.Add(ConvertToolResults(Span.ToolExecutions));
             }
         }
         
@@ -85,9 +92,32 @@ public class Conversation
                     ContentBlocks.Add(new ThinkingBlockParam { Thinking = Content, Signature = Signature });
                     break;
                 }
+                
+                case Block.ToolUse { Id: { } Id, Name: { } Name, InputJson: { } InputJson }:
+                {
+                    Dictionary<string, JsonElement> ParsedInput = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(InputJson) ?? new Dictionary<string, JsonElement>();
+                    ContentBlocks.Add(new ToolUseBlockParam { ID = Id, Name = Name, Input = ParsedInput });
+                    break;
+                }
             }
         }
         
         return new MessageParam { Role = Role.Assistant, Content = ContentBlocks };
+    }
+    
+    /// <summary>
+    /// 도구 실행 결과를 Anthropic API user 메시지(ToolResult)로 변환합니다.
+    /// </summary>
+    /// User에 툴결과를 넣음
+    private static MessageParam ConvertToolResults(IReadOnlyList<AssistantSpan.ToolExecution> Executions)
+    {
+        List<ContentBlockParam> ResultBlocks = Executions.Select(E => (ContentBlockParam)new ToolResultBlockParam
+        {
+            ToolUseID = E.ToolUseId,
+            Content = E.Output,
+            IsError = E.bIsError ? true : null
+        }).ToList();
+        
+        return new MessageParam { Role = Role.User, Content = ResultBlocks };
     }
 }
