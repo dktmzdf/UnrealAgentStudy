@@ -1,11 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "UE2GaO52bck=",
+  "dgSpecHash": "Kt5zGpLxa9E=",
   "success": true,
   "projectFilePath": "/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UnrealAgent.Frontend.csproj",
   "expectedPackageFiles": [
     "/Users/parkkujin/.nuget/packages/anthropic/12.8.0/anthropic.12.8.0.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/htmlagilitypack/1.12.4/htmlagilitypack.1.12.4.nupkg.sha512",
+    "/Users/parkkujin/.nuget/packages/markdig/1.1.1/markdig.1.1.1.nupkg.sha512",
+    "/Users/parkkujin/.nuget/packages/microsoft.aspnetcore.app.internal.assets/11.0.0-preview.2.26159.112/microsoft.aspnetcore.app.internal.assets.11.0.0-preview.2.26159.112.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.ai.abstractions/10.2.0/microsoft.extensions.ai.abstractions.10.2.0.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.configuration/11.0.0-preview.1.26104.118/microsoft.extensions.configuration.11.0.0-preview.1.26104.118.nupkg.sha512",
     "/Users/parkkujin/.nuget/packages/microsoft.extensions.configuration.abstractions/11.0.0-preview.1.26104.118/microsoft.extensions.configuration.abstractions.11.0.0-preview.1.26104.118.nupkg.sha512",

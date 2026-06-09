@@ -11,4 +11,9 @@
       <ProjectReference Include="..\UnrealAgent.Backend\UnrealAgent.Backend.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Markdig" Version="1.1.1" />
+      <PackageReference Include="Microsoft.AspNetCore.App.Internal.Assets" Version="11.0.0-preview.2.26159.112" />
+    </ItemGroup>
+
 </Project>
