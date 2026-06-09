@@ -59,6 +59,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvRW1wdHlTdGF0ZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Settings/SettingsPanel.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvU2V0dGluZ3MvU2V0dGluZ3NQYW5lbC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 

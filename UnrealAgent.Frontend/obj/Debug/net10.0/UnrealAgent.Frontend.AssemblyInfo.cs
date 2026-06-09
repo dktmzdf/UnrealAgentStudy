@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UnrealAgent.Frontend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b7177c38e821200c24de4d67c532a1b4df671307")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dff39ddb2c932ac0a9ace2653407863d30712661")]
 [assembly: System.Reflection.AssemblyProductAttribute("UnrealAgent.Frontend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UnrealAgent.Frontend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
