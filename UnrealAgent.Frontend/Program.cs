@@ -6,7 +6,6 @@ using UnrealAgent.Backend.Tool.Tools;
 using UnrealAgent.Frontend.Infrastructure;
 
 // ── WebApplicationBuilder (서비스 등록 + 앱 설정을 담는 빌더) 생성 ──
-//웹 어플리케이션
 WebApplicationBuilder Builder = WebApplication.CreateBuilder(args);
 
 // ── Kestrel (요청을 받아서 넘겨주는 서버 엔진) 포트 설정 ──
