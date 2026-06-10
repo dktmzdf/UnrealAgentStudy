@@ -5,8 +5,11 @@ namespace UnrealAgent.Backend.Core;
 /// </summary>
 public abstract record ChatEvent
 {
+    /// <summary>사용자 메시지입니다. </summary>
+    public sealed record User(string Content) : ChatEvent;
+    
     /// <summary>Claude의 텍스트 응답입니다.</summary>
-    public sealed record Text(string Content) : ChatEvent;
+    public sealed record Assistant(string Content) : ChatEvent;
     
     /// <summary>Claude의 사고 과정(Extended Thinking) 응답입니다.</summary>
     public sealed record Thinking(string Content) : ChatEvent;
