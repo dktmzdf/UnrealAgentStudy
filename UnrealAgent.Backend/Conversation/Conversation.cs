@@ -16,7 +16,7 @@ public class Conversation
     
     /// <summary>MessageSpan을 추가하고 반환합니다.</summary>
     /// 대화의 시작은 유저가 입력한걸 보내는것 부터 시작함으로 MessageSpan의 생성은 유저 Input이 가장 먼저 옴
-    public MessageSpan AddMessageSpan(string Input)
+    public MessageSpan AddMessageSpan(UserInput Input)
     {
         MessageSpan MessageSpan = new() { UserInput = Input };
         MessageSpans.Add(MessageSpan);
