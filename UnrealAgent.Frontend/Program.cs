@@ -23,6 +23,8 @@ Builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 Builder.Services.AddHttpClient("OAuth", C => C.Timeout = TimeSpan.FromSeconds(30));
 Builder.Services.AddHttpClient("WebFetch");
 
+//여기 싱글톤들은 일단 메모리에 띄워놓는것
+//나중에 필요하면 razor에서 [Inject]으로 가져가더라
 // ── Auth 모듈 ──
 Builder.Services.AddSingleton<AuthConfig>();
 
