@@ -1,7 +1,7 @@
 using System.Text;
 using Anthropic.Models.Messages;
 using UnrealAgent.Backend.Agent;
-using UnrealAgent.Backend.Auth;
+using UnrealAgent.Backend.Model;
 using UnrealAgent.Backend.Tool;
 
 namespace UnrealAgent.Backend.Prompt;
@@ -11,7 +11,7 @@ namespace UnrealAgent.Backend.Prompt;
 /// 시스템 프롬프트는 최초 호출 시 생성되고 이후 캐싱됩니다.
 /// </summary>
 /// 대부분 클로드 코드에서 시스템 프롬프트를 가져옴
-public sealed class PromptBuilder(ToolRegistry ToolRegistry)
+public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings ModelSettings)
 {
     /// <summary>빌더 체인의 각 섹션입니다. 토큰 측정 시 특정 섹션을 제외할 수 있습니다.</summary>
     [Flags]
@@ -33,25 +33,19 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry)
     /// </summary>
     public MessageCreateParams Build(AgentSession Session) => new()
     {
-        //4-8은 thinking를 안보여준다....
-        Model = "claude-opus-4-6",
-        MaxTokens = 1024,
-        CacheControl = new CacheControlEphemeral(),
-        //시스템 메세지코드
-        System = new List<TextBlockParam>
-        {
-          new() { Text = BuildSystemPrompt(Session) }
-        },
-        //세션에서 메세지를 게속 만들어짐
-        //방금 사용자가 물어본 내용까지 포함되어 있음
-        Messages = Session.Conversation.ToAnthropicMessages(),
-        Tools = ToolRegistry.GetAllSchemas().Select(S => (ToolUnion)S).ToList(),
-        //Thinking을 설정안해주면 Thinking이 안옴
-        Thinking = new ThinkingConfigAdaptive(),
-        OutputConfig = new OutputConfig()
-        {
-          Effort = Effort.High
-        }
+      Model = ModelSettings.Model,
+      MaxTokens = ModelSettings.MaxTokens,
+      CacheControl = new CacheControlEphemeral(),
+      //시스템 메세지코드
+      System = new List<TextBlockParam> { new() { Text = BuildSystemPrompt(Session) } },
+      //세션에서 메세지를 게속 만들어짐
+      //방금 사용자가 물어본 내용까지 포함되어 있음
+      Messages = Session.Conversation.ToAnthropicMessages(),
+      Tools = ToolRegistry.GetAllSchemas().Select(S => (ToolUnion)S).ToList(),
+      //Thinking을 설정안해주면 Thinking이 안옴
+      Thinking = ModelSettings.GetThinking(),
+      OutputConfig = ModelSettings.GetEffort()
+      
     };
     
     // ── 시스템 프롬프트 구성 ──
