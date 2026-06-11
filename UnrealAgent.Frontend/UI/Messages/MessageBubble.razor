@@ -14,13 +14,13 @@
         <AssistantMessage Message="AsstMsg" />
         break;
     }
-    @* *@
-    @* case ChatUIMessage.Thinking ThinkMsg: *@
-    @* { *@
-    @*     <ThinkingBlock Message="ThinkMsg"/> *@
-    @*     break; *@
-    @* } *@
-    @* *@
+    
+    case ChatUIMessage.Thinking ThinkMsg:
+    {
+        <ThinkingBlock Message="ThinkMsg"/>
+        break;
+    }
+    
     @* case ChatUIMessage.Tool ToolMsg: *@
     @* { *@
     @*     <ToolBlock Message="ToolMsg" /> *@
