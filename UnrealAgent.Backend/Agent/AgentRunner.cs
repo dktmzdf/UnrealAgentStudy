@@ -45,8 +45,12 @@ public sealed class AgentRunner(AgentSession Session) : BackgroundService
     /// <summary>
     /// 메시지를 큐에 추가하고 BackgroundService 루프를 깨웁니다.
     /// </summary>
-    public void EnqueueMessage(UserInput Input)
+    public async Task EnqueueMessage(UserInput Input)
     {
+        // 사용자 메세지 UI를 위해 추가
+        //아무리 생각해도 UI 리프레쉬를 위해 여기가 코드 박는건 아닌것 같은데
+        await DispatchEventAsync(new ChatEvent.User(Input.Text));
+        
         MessageQueue.Enqueue(Input);
         //시그널을 깨운다
         Signal.Release();
