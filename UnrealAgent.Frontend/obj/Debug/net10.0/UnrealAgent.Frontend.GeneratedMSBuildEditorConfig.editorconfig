@@ -63,12 +63,24 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = VUkvTGF5b3V0L0hlYWRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/AssistantMessage.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvQXNzaXN0YW50TWVzc2FnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/ChatMessages.razor]
 build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvQ2hhdE1lc3NhZ2VzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/EmptyState.razor]
 build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvRW1wdHlTdGF0ZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/MessageBubble.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvTWVzc2FnZUJ1YmJsZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/UserMessage.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvVXNlck1lc3NhZ2UucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Settings/SettingsPanel.razor]

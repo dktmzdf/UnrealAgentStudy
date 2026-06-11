@@ -10,6 +10,7 @@
         "dependencies": {
           "Anthropic": "12.8.0",
           "Microsoft.Extensions.DependencyInjection": "11.0.0-preview.1.26104.118",
+          "Microsoft.Extensions.Hosting.Abstractions": "11.0.0-preview.2.26159.112",
           "Microsoft.Extensions.Http": "11.0.0-preview.1.26104.118",
           "ReverseMarkdown": "5.2.0"
         },
@@ -46,8 +47,8 @@
       },
       "Microsoft.Extensions.Configuration/11.0.0-preview.1.26104.118": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Primitives": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Primitives": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.dll": {
@@ -56,21 +57,21 @@
           }
         }
       },
-      "Microsoft.Extensions.Configuration.Abstractions/11.0.0-preview.1.26104.118": {
+      "Microsoft.Extensions.Configuration.Abstractions/11.0.0-preview.2.26159.112": {
         "dependencies": {
-          "Microsoft.Extensions.Primitives": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.Primitives": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
           }
         }
       },
       "Microsoft.Extensions.Configuration.Binder/11.0.0-preview.1.26104.118": {
         "dependencies": {
           "Microsoft.Extensions.Configuration": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Configuration.Binder.dll": {
@@ -81,7 +82,7 @@
       },
       "Microsoft.Extensions.DependencyInjection/11.0.0-preview.1.26104.118": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll": {
@@ -90,18 +91,18 @@
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0-preview.1.26104.118": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0-preview.2.26159.112": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
           }
         }
       },
       "Microsoft.Extensions.Diagnostics/11.0.0-preview.1.26104.118": {
         "dependencies": {
           "Microsoft.Extensions.Configuration": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Diagnostics.Abstractions": "11.0.0-preview.1.26104.118",
+          "Microsoft.Extensions.Diagnostics.Abstractions": "11.0.0-preview.2.26159.112",
           "Microsoft.Extensions.Options.ConfigurationExtensions": "11.0.0-preview.1.26104.118"
         },
         "runtime": {
@@ -111,27 +112,53 @@
           }
         }
       },
-      "Microsoft.Extensions.Diagnostics.Abstractions/11.0.0-preview.1.26104.118": {
+      "Microsoft.Extensions.Diagnostics.Abstractions/11.0.0-preview.2.26159.112": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Options": "11.0.0-preview.1.26104.118",
-          "System.Diagnostics.DiagnosticSource": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Options": "11.0.0-preview.2.26159.112",
+          "System.Diagnostics.DiagnosticSource": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Diagnostics.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
+          }
+        }
+      },
+      "Microsoft.Extensions.FileProviders.Abstractions/11.0.0-preview.2.26159.112": {
+        "dependencies": {
+          "Microsoft.Extensions.Primitives": "11.0.0-preview.2.26159.112"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.FileProviders.Abstractions.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.16012"
+          }
+        }
+      },
+      "Microsoft.Extensions.Hosting.Abstractions/11.0.0-preview.2.26159.112": {
+        "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Diagnostics.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.FileProviders.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0-preview.2.26159.112"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Hosting.Abstractions.dll": {
+            "assemblyVersion": "11.0.0.0",
+            "fileVersion": "11.0.26.16012"
           }
         }
       },
       "Microsoft.Extensions.Http/11.0.0-preview.1.26104.118": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.1.26104.118",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112",
           "Microsoft.Extensions.Diagnostics": "11.0.0-preview.1.26104.118",
           "Microsoft.Extensions.Logging": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Logging.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Options": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Options": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Http.dll": {
@@ -143,8 +170,8 @@
       "Microsoft.Extensions.Logging/11.0.0-preview.1.26104.118": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Logging.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Options": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Options": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.dll": {
@@ -153,37 +180,37 @@
           }
         }
       },
-      "Microsoft.Extensions.Logging.Abstractions/11.0.0-preview.1.26104.118": {
+      "Microsoft.Extensions.Logging.Abstractions/11.0.0-preview.2.26159.112": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.1.26104.118",
-          "System.Diagnostics.DiagnosticSource": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112",
+          "System.Diagnostics.DiagnosticSource": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
           }
         }
       },
-      "Microsoft.Extensions.Options/11.0.0-preview.1.26104.118": {
+      "Microsoft.Extensions.Options/11.0.0-preview.2.26159.112": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Primitives": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Primitives": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
           }
         }
       },
       "Microsoft.Extensions.Options.ConfigurationExtensions/11.0.0-preview.1.26104.118": {
         "dependencies": {
-          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.1.26104.118",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0-preview.2.26159.112",
           "Microsoft.Extensions.Configuration.Binder": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Options": "11.0.0-preview.1.26104.118",
-          "Microsoft.Extensions.Primitives": "11.0.0-preview.1.26104.118"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Options": "11.0.0-preview.2.26159.112",
+          "Microsoft.Extensions.Primitives": "11.0.0-preview.2.26159.112"
         },
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Options.ConfigurationExtensions.dll": {
@@ -192,11 +219,11 @@
           }
         }
       },
-      "Microsoft.Extensions.Primitives/11.0.0-preview.1.26104.118": {
+      "Microsoft.Extensions.Primitives/11.0.0-preview.2.26159.112": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Primitives.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
           }
         }
       },
@@ -211,11 +238,11 @@
           }
         }
       },
-      "System.Diagnostics.DiagnosticSource/11.0.0-preview.1.26104.118": {
+      "System.Diagnostics.DiagnosticSource/11.0.0-preview.2.26159.112": {
         "runtime": {
           "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.10518"
+            "fileVersion": "11.0.26.16012"
           }
         }
       }
@@ -255,12 +282,12 @@
       "path": "microsoft.extensions.configuration/11.0.0-preview.1.26104.118",
       "hashPath": "microsoft.extensions.configuration.11.0.0-preview.1.26104.118.nupkg.sha512"
     },
-    "Microsoft.Extensions.Configuration.Abstractions/11.0.0-preview.1.26104.118": {
+    "Microsoft.Extensions.Configuration.Abstractions/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-cuDMnFncS7RwVOr9WA51o9lovFmALtYVupHdA0JJGZpmkTEc5c480JJ780JHnBD8jMzq57ZDpEaP2Wlk8WYShA==",
-      "path": "microsoft.extensions.configuration.abstractions/11.0.0-preview.1.26104.118",
-      "hashPath": "microsoft.extensions.configuration.abstractions.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-cv4DpD5pnnaXoI+6pVtaUUwHGv7yVlkWu8nkiIZ0J6dSWYk8SGEqdSvJcASkcShod5cbCUhtzA6nM2KCBrIaKQ==",
+      "path": "microsoft.extensions.configuration.abstractions/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.configuration.abstractions.11.0.0-preview.2.26159.112.nupkg.sha512"
     },
     "Microsoft.Extensions.Configuration.Binder/11.0.0-preview.1.26104.118": {
       "type": "package",
@@ -276,12 +303,12 @@
       "path": "microsoft.extensions.dependencyinjection/11.0.0-preview.1.26104.118",
       "hashPath": "microsoft.extensions.dependencyinjection.11.0.0-preview.1.26104.118.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0-preview.1.26104.118": {
+    "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-m42ZmEtgb8HrHCeOybwRC/0fXa14VA1EX7XXWzn5DWQ5ukP+ZwxyVYC9Z6UCoEm2jEYWPmz7sZmfCF8nRaocAw==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/11.0.0-preview.1.26104.118",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-OQXAVaAtsf/HNCFzeby//Q7ibYk8Lf+8dgvRna5mmulHyXU0qPMtERY10CuhBkPdkxS69Dsgk1VjD5e3OF/f3w==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.11.0.0-preview.2.26159.112.nupkg.sha512"
     },
     "Microsoft.Extensions.Diagnostics/11.0.0-preview.1.26104.118": {
       "type": "package",
@@ -290,12 +317,26 @@
       "path": "microsoft.extensions.diagnostics/11.0.0-preview.1.26104.118",
       "hashPath": "microsoft.extensions.diagnostics.11.0.0-preview.1.26104.118.nupkg.sha512"
     },
-    "Microsoft.Extensions.Diagnostics.Abstractions/11.0.0-preview.1.26104.118": {
+    "Microsoft.Extensions.Diagnostics.Abstractions/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-nXXBaWN+zf5ChMdbBu9FxvSzQvge8ugB9YSDhQGwvbq3DxhAriAU5J9jFoQrcHvndO7K/ynDPnuvgnlfyI8ciw==",
-      "path": "microsoft.extensions.diagnostics.abstractions/11.0.0-preview.1.26104.118",
-      "hashPath": "microsoft.extensions.diagnostics.abstractions.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-QyErm+xbF2PRNN9SM2tvqrRGfd1x76lG8rHm7LF3CWyQ30N0Z6hL9FbTK+oopVqaf6cqwJvgMjOCMLlmHzNyqw==",
+      "path": "microsoft.extensions.diagnostics.abstractions/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.diagnostics.abstractions.11.0.0-preview.2.26159.112.nupkg.sha512"
+    },
+    "Microsoft.Extensions.FileProviders.Abstractions/11.0.0-preview.2.26159.112": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZXt/enX6nmh0Q4AgQOqbXcY520b2XDGGO6PvwSF8+h0EejbfvSagNKNKMRkgSHf4NVTBeoOAHtqHoYtS+Sk6lg==",
+      "path": "microsoft.extensions.fileproviders.abstractions/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.fileproviders.abstractions.11.0.0-preview.2.26159.112.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Hosting.Abstractions/11.0.0-preview.2.26159.112": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Pk7FRWz7cSEARrn40kowo08fDrGVY3Ur3V+Fvk8wWgxztfaHbCOUe0Md1xyqFbEM+RM3gvo20GccL7zNiOLdNg==",
+      "path": "microsoft.extensions.hosting.abstractions/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.hosting.abstractions.11.0.0-preview.2.26159.112.nupkg.sha512"
     },
     "Microsoft.Extensions.Http/11.0.0-preview.1.26104.118": {
       "type": "package",
@@ -311,19 +352,19 @@
       "path": "microsoft.extensions.logging/11.0.0-preview.1.26104.118",
       "hashPath": "microsoft.extensions.logging.11.0.0-preview.1.26104.118.nupkg.sha512"
     },
-    "Microsoft.Extensions.Logging.Abstractions/11.0.0-preview.1.26104.118": {
+    "Microsoft.Extensions.Logging.Abstractions/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-hdZvAdEB0ow4EjYNTpXd0y5n3/o6APOzsqPU1hlYDLJsjPwIPsGTOuSSv5stbgmiSqpKBWlHiP0Ypi9cRT9itQ==",
-      "path": "microsoft.extensions.logging.abstractions/11.0.0-preview.1.26104.118",
-      "hashPath": "microsoft.extensions.logging.abstractions.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-yE3AafH9H/ybiI5USxYfCEexMM7MogTfziE6dgeT5P09nATl8wfk31clavCRALdoF5pDgxMsKxJ7P0XXhjlbYA==",
+      "path": "microsoft.extensions.logging.abstractions/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.logging.abstractions.11.0.0-preview.2.26159.112.nupkg.sha512"
     },
-    "Microsoft.Extensions.Options/11.0.0-preview.1.26104.118": {
+    "Microsoft.Extensions.Options/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-1kpoOsJXWqrOl++mb+jdCBGBpFNv9n8lKbRt2H4p88Gao2EjRUJglol5B9l5ECKMTu1t0gRmOe2x2oM7aPyG1A==",
-      "path": "microsoft.extensions.options/11.0.0-preview.1.26104.118",
-      "hashPath": "microsoft.extensions.options.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-j+c3ChsPtHUk125Av2B685t6fJrgKI02zCOacFpWxtHVm3LoWwVsBsu+HfByf3hko39N3gni1ZbrB7NI1VJk3g==",
+      "path": "microsoft.extensions.options/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.options.11.0.0-preview.2.26159.112.nupkg.sha512"
     },
     "Microsoft.Extensions.Options.ConfigurationExtensions/11.0.0-preview.1.26104.118": {
       "type": "package",
@@ -332,12 +373,12 @@
       "path": "microsoft.extensions.options.configurationextensions/11.0.0-preview.1.26104.118",
       "hashPath": "microsoft.extensions.options.configurationextensions.11.0.0-preview.1.26104.118.nupkg.sha512"
     },
-    "Microsoft.Extensions.Primitives/11.0.0-preview.1.26104.118": {
+    "Microsoft.Extensions.Primitives/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-AUUt0ofZsfRlvFQykBCgJk0CYHz4kniKlfZ6xre/rcVVIEQDyOjNdfmp+5QLbUCenMZx2De9LadfEH18znmpxw==",
-      "path": "microsoft.extensions.primitives/11.0.0-preview.1.26104.118",
-      "hashPath": "microsoft.extensions.primitives.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-1S1pHUdrdgz8tVgJCgMli0cN3np/k6aLTwYASyQFHhuPrUzq0YaTHzge23BUqgIbKCZSFLzQ2V9LKgxfRsCFeQ==",
+      "path": "microsoft.extensions.primitives/11.0.0-preview.2.26159.112",
+      "hashPath": "microsoft.extensions.primitives.11.0.0-preview.2.26159.112.nupkg.sha512"
     },
     "ReverseMarkdown/5.2.0": {
       "type": "package",
@@ -346,12 +387,12 @@
       "path": "reversemarkdown/5.2.0",
       "hashPath": "reversemarkdown.5.2.0.nupkg.sha512"
     },
-    "System.Diagnostics.DiagnosticSource/11.0.0-preview.1.26104.118": {
+    "System.Diagnostics.DiagnosticSource/11.0.0-preview.2.26159.112": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-2extbTZVrDGCBARxtzXx1RYoFVCGrOG8R5L7ax6Ls9NILTj8nEz59MZD5Qe1zIkTPm4pFOyE0EvOITa0EoxQ7A==",
-      "path": "system.diagnostics.diagnosticsource/11.0.0-preview.1.26104.118",
-      "hashPath": "system.diagnostics.diagnosticsource.11.0.0-preview.1.26104.118.nupkg.sha512"
+      "sha512": "sha512-53nimBaVbzyZjQfi/hx/mRuqtNBGpu1uk7o8P9esiBVWsWz3+cimhT5pE8exQPYEJMDermE2mv5+HtPSo0TkGg==",
+      "path": "system.diagnostics.diagnosticsource/11.0.0-preview.2.26159.112",
+      "hashPath": "system.diagnostics.diagnosticsource.11.0.0-preview.2.26159.112.nupkg.sha512"
     }
   }
 }

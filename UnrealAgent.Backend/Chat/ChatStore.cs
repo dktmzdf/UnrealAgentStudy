@@ -22,8 +22,8 @@ public sealed class ChatStore
     /// AgentRunner에서 메세지 완료 처리가 끝난후 실행됨
     public void Process(ChatEvent Evt)
     {
-        if (Evt is ChatEvent.Assistant or ChatEvent.Thinking)
-            bIsReceiving = true;
+        //사용자가 보넀을때 true로 바뀌게
+        bIsReceiving = Evt is ChatEvent.User;
         
         switch (Evt)
         {
