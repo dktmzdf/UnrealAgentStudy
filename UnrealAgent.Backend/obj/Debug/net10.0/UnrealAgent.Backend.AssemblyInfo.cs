@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UnrealAgent.Backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90eb76378b38842f373bf7a04f084adad28e82ba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c6fa00157db592a565da40958fe79d0a7e262694")]
 [assembly: System.Reflection.AssemblyProductAttribute("UnrealAgent.Backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UnrealAgent.Backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

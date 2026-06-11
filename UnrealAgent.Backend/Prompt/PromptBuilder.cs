@@ -2,6 +2,7 @@ using System.Text;
 using Anthropic.Models.Messages;
 using UnrealAgent.Backend.Agent;
 using UnrealAgent.Backend.Model;
+using UnrealAgent.Backend.Model.Models;
 using UnrealAgent.Backend.Tool;
 
 namespace UnrealAgent.Backend.Prompt;
@@ -43,8 +44,8 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
       Messages = Session.Conversation.ToAnthropicMessages(),
       Tools = ToolRegistry.GetAllSchemas().Select(S => (ToolUnion)S).ToList(),
       //Thinking을 설정안해주면 Thinking이 안옴
-      Thinking = ModelSettings.GetThinking(),
-      OutputConfig = ModelSettings.GetEffort()
+      Thinking = ModelSettings.Model != Haiku45.ModelId ? ModelSettings.GetThinking() : null,
+      OutputConfig = ModelSettings.Model != Haiku45.ModelId ? ModelSettings.GetEffort() : null
       
     };
     

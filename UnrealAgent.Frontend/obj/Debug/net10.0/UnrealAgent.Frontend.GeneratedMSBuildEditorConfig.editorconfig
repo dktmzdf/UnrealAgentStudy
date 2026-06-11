@@ -79,6 +79,26 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvTWVzc2FnZUJ1YmJsZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/SystemMessage.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvU3lzdGVtTWVzc2FnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/ThinkingBlock.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvVGhpbmtpbmdCbG9jay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/ToolBlock.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvVG9vbEJsb2NrLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/ToolRenderers/WebFetchBlock.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvVG9vbFJlbmRlcmVycy9XZWJGZXRjaEJsb2NrLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/ToolRenderers/WebSearchBlock.razor]
+build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvVG9vbFJlbmRlcmVycy9XZWJTZWFyY2hCbG9jay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [/Users/parkkujin/Documents/Unreal Projects/UnrealAgentServer/UnrealAgent.Server/UnrealAgent.Frontend/UI/Messages/UserMessage.razor]
 build_metadata.AdditionalFiles.TargetPath = VUkvTWVzc2FnZXMvVXNlck1lc3NhZ2UucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
