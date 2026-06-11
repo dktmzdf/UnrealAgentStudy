@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace UnrealAgent.Backend.Chat;
 
 /// <summary>
@@ -55,6 +57,7 @@ public abstract record ChatUIMessage
     //-----------------------------------------------------------------------------
 
     /// <summary>도구 실행 메시지입니다.</summary>
+    /// Name은 도구의 이름
     public sealed record Tool(string Name, string Content) : ChatUIMessage
     {
         /// <summary>Claude가 발급한 tool_use ID입니다.</summary>
@@ -73,22 +76,23 @@ public abstract record ChatUIMessage
         public bool bIsCompleted { get; init; }
 
         /// <summary>입력 JSON에서 지정 필드의 문자열 값을 추출합니다.</summary>
+        /// 알다싶이 지금 도구들이 JSON으로 되어있기때문에 파싱하기위한 함수
         public string GetInputField(string FieldName, string Fallback = "")
         {
-            // if (string.IsNullOrEmpty(Input))
+            if (string.IsNullOrEmpty(Input))
                 return Fallback;
 
-            // try
-            // {
-            //     using JsonDocument Doc = JsonDocument.Parse(Input);
-            //     return Doc.RootElement.TryGetProperty(FieldName, out JsonElement Element)
-            //         ? Element.GetString() ?? Fallback
-            //         : Fallback;
-            // }
-            // catch
-            // {
-            //     return Fallback;
-            // }
+            try
+            {
+                using JsonDocument Doc = JsonDocument.Parse(Input);
+                return Doc.RootElement.TryGetProperty(FieldName, out JsonElement Element)
+                    ? Element.GetString() ?? Fallback
+                    : Fallback;
+            }
+            catch
+            {
+                return Fallback;
+            }
         }
     }
     

@@ -1,6 +1,58 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Components;
+using UnrealAgent.Backend.Chat;
+using static UnrealAgent.Frontend.UI.Messages.ToolBlock;
+
 namespace UnrealAgent.Frontend.UI.Messages.ToolRenderers;
 
-public class WebSearchBlock_razor
+/// <summary>
+/// web_search 도구의 콘텐츠 렌더러입니다.
+/// 검색 결과를 제목, URL, 게시일 목록으로 표시합니다.
+/// </summary>
+/// 페치랑 다르게 여러개의 웹페이지를 가져오고 언제 수정했느지 보여주고 컨트롤 누르고 클릭하면 웹페이지로 보내줘야 하기떄문에 정보가 좀 많음
+public partial class WebSearchBlock : ComponentBase
 {
-    
+    /// <summary>표시할 Tool 메시지입니다.</summary>
+    [Parameter] public ChatUIMessage.Tool Message { get; set; } = default!;
+
+    /// <summary>이 도구의 summary 바 메타데이터입니다.</summary>
+    /// /// 도구의 정보. 메세지 버블에서 확인하고 어떻게 보여줄지 결정함
+    public static ToolMeta GetInfo(ChatUIMessage.Tool Msg)
+        => new("language", "Web Search", "font-mono", Msg.GetInputField("query", "web_search"));
+
+    //--------------------------------------------------------------------------
+    // 검색 결과 파싱
+    //--------------------------------------------------------------------------
+
+    /// <summary>검색 결과 항목입니다.</summary>
+    private sealed record SearchResult(
+        [property: JsonPropertyName("title")]    string Title,
+        [property: JsonPropertyName("url")]      string Url,
+        [property: JsonPropertyName("page_age")] string? PageAge)
+    {
+        /// <summary>URL에서 추출한 도메인입니다.</summary>
+        public string Domain => Uri.TryCreate(Url, UriKind.Absolute, out Uri? Parsed)
+            ? Parsed.Host
+            : Url;
+    }
+
+    /// <summary>Content JSON을 파싱한 검색 결과 목록입니다.</summary>
+    private List<SearchResult> Results => ParseResults();
+
+    /// <summary>Content JSON 배열을 SearchResult 목록으로 파싱합니다.</summary>
+    private List<SearchResult> ParseResults()
+    {
+        if (string.IsNullOrEmpty(Message.Content))
+            return [];
+
+        try
+        {
+            return JsonSerializer.Deserialize<List<SearchResult>>(Message.Content) ?? [];
+        }
+        catch
+        {
+            return [];
+        }
+    }
 }

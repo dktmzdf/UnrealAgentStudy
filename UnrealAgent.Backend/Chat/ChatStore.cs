@@ -73,6 +73,44 @@ public sealed class ChatStore
                 break;
             }
 
+            //도구 시작 
+            //INput은 어떤 요청인지의 변수
+            case ChatEvent.ToolStart { ToolUseId: var ToolUseId, Name: var Name, Input: var Input }:
+            {
+                ThinkingComplete();
+
+                //시작했을땐 결과가 없을테니 빈 문자열 보냄
+                Messages.Add(new ChatUIMessage.Tool(Name, "")
+                {
+                    ToolUseId = ToolUseId,
+                    Input = Input,
+                    StartTime = DateTime.Now,
+                    bIsCompleted = false
+                });
+                
+                break;
+            }
+
+            //도구 끝
+            //위랑 다른건 결과
+            case ChatEvent.ToolEnd { ToolUseId: var EndToolUseId, Name: var Name, Result: var Result }:
+            {
+                (int ToolIdx, ChatUIMessage.Tool? ToolMsg) = FindPendingTool(EndToolUseId, Name);
+
+                //도구 없다...!
+                if (ToolIdx < 0)
+                    return;
+
+                Messages[ToolIdx] = ToolMsg! with
+                {
+                    Content = Result,
+                    ElapsedSeconds = (DateTime.Now - ToolMsg.StartTime).TotalSeconds,
+                    bIsCompleted = true
+                };
+
+                break;
+            }
+            
             case ChatEvent.System { Content: var Content }:
             {
                 Messages.Add(new ChatUIMessage.System(Content));
@@ -100,5 +138,21 @@ public sealed class ChatStore
                 bIsCompleted = true
             };
         }
+    }
+    
+    /// <summary>tool_use ID가 일치하는 pending Tool 메시지의 인덱스와 객체를 찾습니다.</summary>
+    /// 도구를 여러개 실행할수 있는데 문제는 도구 실행시간이 죄다 다르기 때문에 도구가 순서대로 끝나지 않을거임
+    /// 따라서 우리는 클로드가 주는 도구의 고유한 ID를 가지고 구분하고 찾기 위해 이 함수를 만듬
+    /// 물런 Id가 없으면 이름으로 찾겠지만 거의 없을거임
+    private (int Index, ChatUIMessage.Tool? Tool) FindPendingTool(string ToolUseId, string Name)
+    {
+        for (int I = Messages.Count - 1; I >= 0; I--)
+        {
+            if (Messages[I] is ChatUIMessage.Tool { bIsCompleted: false } T &&
+                (string.IsNullOrWhiteSpace(ToolUseId) ? T.Name == Name : T.ToolUseId == ToolUseId))
+                return (I, T);
+        }
+
+        return (-1, null);
     }
 }
