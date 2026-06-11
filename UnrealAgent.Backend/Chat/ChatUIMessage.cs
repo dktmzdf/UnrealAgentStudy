@@ -50,4 +50,11 @@ public abstract record ChatUIMessage
         /// <summary>완료 여부입니다.</summary>
         public bool bIsCompleted { get; init; }
     }
+    
+    //-----------------------------------------------------------------------------
+    // System
+    //-----------------------------------------------------------------------------
+
+    /// <summary>시스템 메시지입니다.</summary>
+    public sealed record System(string Content) : ChatUIMessage;
 }

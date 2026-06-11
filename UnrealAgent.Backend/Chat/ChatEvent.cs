@@ -21,6 +21,10 @@ public abstract record ChatEvent
     /// <summary>도구 실행 결과입니다.</summary>
     public sealed record ToolEnd(string ToolUseId, string Name, string Result) : ChatEvent;
     
+    /// <summary>시스템 메시지입니다 (커맨드 결과, 에러 등).</summary>
+    /// 그 LLM에서 날라오는 에러가 아니라 이 프로그램의 AgentRunner에서 날라오는 시스템 메세지(아직은 로컬만 처리)
+    public sealed record System(string Content) : ChatEvent;
+    
     /// <summary>스트림 종료입니다.</summary>
     public sealed record Done : ChatEvent;
 }

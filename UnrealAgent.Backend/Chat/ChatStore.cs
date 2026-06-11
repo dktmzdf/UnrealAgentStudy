@@ -19,6 +19,7 @@ public sealed class ChatStore
     /// <summary>
     /// ChatEvent를 처리하여 UI 메시지를 업데이트합니다.
     /// </summary>
+    /// AgentRunner에서 메세지 완료 처리가 끝난후 실행됨
     public void Process(ChatEvent Evt)
     {
         if (Evt is ChatEvent.Assistant or ChatEvent.Thinking)
