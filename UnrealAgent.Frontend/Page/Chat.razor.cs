@@ -25,12 +25,14 @@ public partial class Chat : IAsyncDisposable
     //UI로딩이 완료된 이후 바로 호출되는 함수 언리얼 BeginPlay와 같음
     protected override void OnInitialized()
     {
-        AgentRunner.OnChatEvent += OnChatEvent;
+        //컴퓨터마다 등록되는게 달라서 +=로 하면 두번 등록될수있음
+        AgentRunner.OnChatEvent = OnChatEvent;
     }
 
     public async ValueTask DisposeAsync()
     {
-        AgentRunner.OnChatEvent -= OnChatEvent;
+        if(AgentRunner.OnChatEvent == OnChatEvent)
+            AgentRunner.OnChatEvent = null;
         await ValueTask.CompletedTask;
     }
     

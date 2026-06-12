@@ -26,7 +26,8 @@ public sealed class AgentRunner(AgentSession Session) : BackgroundService
     
     /// <summary>ChatEvent 발생 시 UI 스레드에서 처리할 이벤트입니다.</summary>
     /// UI 연결 이벤트 UI 로딩 후 Chat.razor의 OnInitialized 함수에서 후킹됨
-    public event Func<ChatEvent, Task>? OnChatEvent;
+    /// Unreal에선 이벤트가 두번 등록될수있으므로 event키워드를 뺌
+    public Func<ChatEvent, Task>? OnChatEvent;
 
     
     protected override async Task ExecuteAsync(CancellationToken Ct)
