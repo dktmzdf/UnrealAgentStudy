@@ -1,5 +1,6 @@
 using UnrealAgent.Backend.Agent;
 using UnrealAgent.Backend.Auth;
+using UnrealAgent.Backend.Mcp;
 using UnrealAgent.Backend.Model;
 using UnrealAgent.Backend.Model.Models;
 using UnrealAgent.Backend.Prompt;
@@ -58,6 +59,34 @@ App.Services.GetRequiredService<ModelRegistry>().DiscoverModels(typeof(Opus46).A
 // ── 설정 로드 ──
 App.Services.GetRequiredService<AuthConfig>().Load();
 App.Services.GetRequiredService<ModelSettings>().Load();
+
+// ── MCP 서버 연결 + 도구 등록 ──
+{
+    ToolRegistry Registry = App.Services.GetRequiredService<ToolRegistry>();
+    IHttpClientFactory HttpFactory = App.Services.GetRequiredService<IHttpClientFactory>();
+
+    //서버 한개당 클라이언트 한개 생성
+    foreach ((string Name, McpServerConfig Config) in McpConfig.Load())
+    {
+        HttpClient Http = HttpFactory.CreateClient();
+        McpClient Client = new(Http, Name, Config.Url);
+
+        try
+        {
+            await Client.InitializeAsync();
+
+            if (Client.HasTools)
+            {
+                List<McpToolDefinition> Tools = await Client.ListToolsAsync();
+                Registry.RegisterMcpTools(Name, Client, Tools);
+            }
+        }
+        catch (Exception Ex)
+        {
+            Console.WriteLine($"[MCP] {Name} 연결 실패: {Ex.Message}");
+        }
+    }
+}
 
 // ── 미들웨어 파이프라인 ──
 App.UseStaticFiles();

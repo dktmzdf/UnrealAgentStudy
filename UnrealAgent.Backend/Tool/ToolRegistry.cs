@@ -5,16 +5,18 @@ using System.Text.Json.Serialization;
 using Anthropic.Models.Messages;
 using Microsoft.Extensions.DependencyInjection;
 using UnrealAgent.Backend.Agent;
+using UnrealAgent.Backend.Mcp;
 using UnrealAgent.Backend.Tool.Attributes;
+using UnrealAgent.Backend.Tool.Tools;
 
 namespace UnrealAgent.Backend.Tool;
 using AnthropicTool = Anthropic.Models.Messages.Tool;
 using ClrType = System.Type;
-
 /// <summary>
 /// [AgentTool] 어트리뷰트를 스캔하여 도구를 등록하고 실행합니다.
 /// 도구 인스턴스는 Discovery 시 한 번 생성되어 재사용됩니다.
 /// </summary>
+/// 우리가 만든 툴이랑 MCP에서 가져온 툴들을 등록해줘야됨
 public sealed class ToolRegistry(IServiceProvider ServiceProvider)
 {
     /// <summary>도구 인스턴스와 Claude API 스키마를 묶어 보관합니다.</summary>
@@ -102,6 +104,39 @@ public sealed class ToolRegistry(IServiceProvider ServiceProvider)
 
                 Tools[Attr.Name] = new ToolEntry(Instance, Schema);
             }
+        }
+    }
+    
+    
+    /// <summary>
+    /// MCP 서버에서 받은 도구를 동적으로 등록합니다.
+    /// 도구 이름은 "mcp__{서버이름}__{도구이름}" 형식으로 등록됩니다.
+    /// </summary>
+    /// 왜냐면 이름이 겹칠수가 있기 때문에 랩핑 해줌 
+    public void RegisterMcpTools(string ServerName, McpClient Client, List<McpToolDefinition> McpTools)
+    {
+        foreach (McpToolDefinition Def in McpTools)
+        {
+            //이름 랩핑
+            string RegistryName = $"mcp__{ServerName}__{Def.Name}";
+
+            // MCP에서 받은 inputSchema를 그대로 Anthropic InputSchema로 변환
+            InputSchema Schema = Def.InputSchema.Deserialize<InputSchema>() ?? new()
+            {
+                Properties = new Dictionary<string, JsonElement>(),
+                Required = new List<string>()
+            };
+
+            AnthropicTool ToolSchema = new()
+            {
+                Name = RegistryName,
+                Description = Def.Description,
+                InputSchema = Schema
+            };
+
+            McpProxyTool Proxy = new(Client, Def.Name);
+
+            Tools[RegistryName] = new ToolEntry(Proxy, ToolSchema);
         }
     }
     
