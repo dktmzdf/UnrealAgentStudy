@@ -59,7 +59,7 @@ App.Services.GetRequiredService<ModelRegistry>().DiscoverModels(typeof(Opus46).A
 // ── 설정 로드 ──
 App.Services.GetRequiredService<AuthConfig>().Load();
 App.Services.GetRequiredService<ModelSettings>().Load();
-
+// Thread.Sleep(4000);              // 동기, 2초 (스레드 블록)
 // ── MCP 서버 연결 + 도구 등록 ──
 {
     ToolRegistry Registry = App.Services.GetRequiredService<ToolRegistry>();
@@ -83,7 +83,7 @@ App.Services.GetRequiredService<ModelSettings>().Load();
         }
         catch (Exception Ex)
         {
-            Console.WriteLine($"[MCP] {Name} 연결 실패: {Ex.Message}");
+            Console.WriteLine($"[MCP] {Name} 연결 d 실패: {Ex.Message}");
         }
     }
 }
