@@ -77,14 +77,15 @@ public abstract record ChatUIMessage
 
         /// <summary>입력 JSON에서 지정 필드의 문자열 값을 추출합니다.</summary>
         /// 알다싶이 지금 도구들이 JSON으로 되어있기때문에 파싱하기위한 함수
-        public string GetInputField(string FieldName, string Fallback = "")
+        /// static으로 바뀌었지요... 좀 귀찮아졌지요...
+        public static string GetInputField(string Json, string FieldName, string Fallback = "")
         {
-            if (string.IsNullOrEmpty(Input))
+            if (string.IsNullOrEmpty(Json))
                 return Fallback;
 
             try
             {
-                using JsonDocument Doc = JsonDocument.Parse(Input);
+                using JsonDocument Doc = JsonDocument.Parse(Json);
                 return Doc.RootElement.TryGetProperty(FieldName, out JsonElement Element)
                     ? Element.GetString() ?? Fallback
                     : Fallback;
