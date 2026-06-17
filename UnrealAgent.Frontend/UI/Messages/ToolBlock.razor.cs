@@ -38,6 +38,7 @@ public partial class ToolBlock : IDisposable
         //도구의 정보를 가져옴
         "web_search" => WebSearchBlock.GetInfo(Message),
         "web_fetch"  => WebFetchBlock.GetInfo(Message),
+        _ when CodeBlock.IsCodeTool(Message.Name) => CodeBlock.GetInfo(Message),
         _            => new("terminal", "Tool:", "font-mono", Message.Name)
     };
     

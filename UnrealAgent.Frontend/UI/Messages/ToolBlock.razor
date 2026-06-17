@@ -31,19 +31,17 @@
         <!--  왜냐하면 코드만드는 도구는 코드가 잘보여야하고 웹검색일 경우 웹 검색 결과가 잘 보여야하는데 이는 보이는 방식이 달라야함 -->
         <!--  이 로직은 그 도구 마다 따로 보여줄려고 선택하는곳 어떻게 하냐면 이름을 확인하고 분기함 -->
         <div class="ml-11 mt-2">
-            @switch (Message.Name)
+            @if (Message.Name is "web_search")
             {
-                case "web_search":
-                {
-                    <WebSearchBlock Message="Message"/>
-                    break;
-                }
-
-                case "web_fetch":
-                {
-                    <WebFetchBlock Message="Message"/>
-                    break;
-                }
+                <WebSearchBlock Message="Message"/>
+            }
+            else if (Message.Name is "web_fetch")
+            {
+                <WebFetchBlock Message="Message"/>
+            }
+            else if (CodeBlock.IsCodeTool(Message.Name))
+            {
+                <CodeBlock Message="Message"/>
             }
         </div>
     </details>
