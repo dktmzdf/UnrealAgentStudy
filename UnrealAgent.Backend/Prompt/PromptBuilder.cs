@@ -1,6 +1,7 @@
 using System.Text;
 using Anthropic.Models.Messages;
 using UnrealAgent.Backend.Agent;
+using UnrealAgent.Backend.Core;
 using UnrealAgent.Backend.Mode;
 using UnrealAgent.Backend.Model;
 using UnrealAgent.Backend.Model.Models;
@@ -21,6 +22,7 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
     [Flags]
     public enum Section
     {
+      
       None           = 0,
       Identity       = 1 << 0,
       System         = 1 << 1,
@@ -29,6 +31,7 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
       ToneAndStyle   = 1 << 4,
       OutputEfficiency = 1 << 5,
       ModeOverride   = 1 << 6,
+      UnrealAgentMd  = 1 << 7,
     }
     
     // ── API 파라미터 생성 ──
@@ -76,6 +79,13 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
         
       if (!Skip.HasFlag(Section.System))
         Sb.AppendLine(System());
+      
+      if (!Skip.HasFlag(Section.UnrealAgentMd))
+      {
+        string? Md = UnrealAgentMd();
+        if (Md is not null)
+          Sb.AppendLine(Md);
+      }
       
       if (!Skip.HasFlag(Section.ModeOverride))
       {
@@ -326,6 +336,43 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
         
         _ => null
     };
+    
+    /// <summary>
+    /// UNREALAGENT.md 프로젝트 지침을 반환합니다. 파일이 없으면 null을 반환합니다.
+    /// </summary>
+    private static string? UnrealAgentMd()
+    {
+      string FilePath = Path.Combine(AgentPaths.RootPath, "UNREALAGENT.md");
+      if (!File.Exists(FilePath))
+        return null;
+        
+      string Content = File.ReadAllText(FilePath).Trim();
+      if (string.IsNullOrEmpty(Content))
+        return null;
+        
+      return $"""
+              <system-reminder>
+              # UNREALAGENT.md
+              Project instructions are shown below. Be sure to adhere to these instructions.
+              IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow
+              them exactly as written.
+
+              {Content}
+              </system-reminder>
+              """;
+      
+      /*
+       <시스템 reminder>
+         # UNREALAGENT.md
+         프로젝트 지침은 아래에 나와 있습니다. 이 지침을 반드시 준수하세요.
+         중요: 이러한 지침은 기본 동작을 무시하므로 반드시 따라야 합니다
+         작성된 그대로입니다.
+         
+         {콘텐츠}
+         </시스템-reminder>
+         """;
+       */
+    }
 }
 
 
