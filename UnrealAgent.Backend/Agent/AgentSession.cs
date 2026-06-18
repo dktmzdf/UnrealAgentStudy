@@ -1,5 +1,6 @@
 using UnrealAgent.Backend.Conversation;
 using UnrealAgent.Backend.Core;
+using UnrealAgent.Backend.Mode;
 using UnrealAgent.Backend.Model;
 using UnrealAgent.Backend.Security;
 
@@ -22,4 +23,7 @@ public sealed class AgentSession(AgentLoop Loop)
     /// </summary>
     /// 여기서 계속 루프(AgentLoop)를 실행해줌
     public IAsyncEnumerable<ChatEvent> ProcessMessage(UserInput Input) => Loop.RunAsync(Input, this);
+    
+    /// <summary>현재 에이전트 모드입니다.</summary>
+    public AgentMode Mode { get; set; } = AgentMode.Normal;
 }
