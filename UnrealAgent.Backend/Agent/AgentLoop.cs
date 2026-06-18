@@ -61,22 +61,22 @@ public sealed class AgentLoop(PromptBuilder PromptBuilder, ToolExecutor ToolExec
                 // 도구 결과를 포함하여 다음 API 호출로 이어감
                 case ApiStreamSpan.Result.ExecuteTools { CompletedSpan: { } AssistantSpan, ToolCalls: { } ToolCalls }:
                 {
+                    CurrentMessageSpan.AssistantSpans.Add(AssistantSpan);
+
                     // 클로드는 에이전트가 알아서 도구 허락맡도록 설계딤 토크도 안먹어서 좋음
-                    // 권한 확인 → 실행
+                    // 권한 → 실행
                     foreach (Block.ToolUse ToolCall in ToolCalls)
                     {
                         // 권한 확인
                         ToolPermission Permission = await Session.PermissionEngine.GetPermissionAsync(ToolCall, Session.Mode);
-
+                        
                         // 사용자에게 권한 요청
                         if (Permission == ToolPermission.Ask)
                         {
                             //요청을 보냄
-                            ChatEvent.ToolPermissionRequest PermissionRequest =
-                                new(ToolCall.Id, ToolCall.Name, ToolCall.InputJson);
-                            
+                            ChatEvent.ToolPermissionRequest PermissionRequest = new(ToolCall.Id, ToolCall.Name, ToolCall.InputJson);
                             yield return PermissionRequest;
-
+                            
                             // UI에서 권한을 선택하기전까지 대기
                             ToolPermission Result = await PermissionRequest.Tcs.Task.WaitAsync(Ct);
 
@@ -84,18 +84,17 @@ public sealed class AgentLoop(PromptBuilder PromptBuilder, ToolExecutor ToolExec
                             if (Result == ToolPermission.Deny)
                             {
                                 string DenyMsg = $"User denied execution of tool '{ToolCall.Name}'.";
-                                AssistantSpan.ToolExecutions.Add(new AssistantSpan.ToolExecution(ToolCall.Id,
-                                    ToolCall.Name, DenyMsg, bIsError: true));
-
+                                AssistantSpan.ToolExecutions.Add(new AssistantSpan.ToolExecution(ToolCall.Id, ToolCall.Name, DenyMsg, bIsError: true));
+                                
                                 yield return new ChatEvent.ToolEnd(ToolCall.Id, ToolCall.Name, DenyMsg);
                                 continue;
                             }
-
+                            
                             // AlwaysAllow인 경우 권한 엔진에 영구 등록합니다.
                             if (Result == ToolPermission.AlwaysAllow)
                                 Session.PermissionEngine.Allow(ToolCall.Name);
                         }
-
+                        
                         // 도구 실행
                         //어떤 도구가 시작헀는지만 판단 및 실행
                         await foreach (ChatEvent Evt in ToolExecutor.ExecuteAsync(ToolCall, AssistantSpan, Session))
@@ -103,7 +102,7 @@ public sealed class AgentLoop(PromptBuilder PromptBuilder, ToolExecutor ToolExec
                             yield return Evt;
                         }
                     }
-
+                    
                     break;
                 }
 
