@@ -15,6 +15,11 @@ public abstract class JsComponentBase : ComponentBase, IAsyncDisposable
     /// 지역적인 js를 가져올려면 이걸이용해여됨
     /// 
     protected IJSObjectReference Module = null!;
+    
+    /// <summary>빌드 시각 기반 캐시 무효화 버전입니다.</summary>
+    /// 빌드 할때마다 다른 파일을 생성해서 캐시 그대로 사용하는걸 막아버림...
+    /// 현업에서 쓰단 뒤지겠는걸?
+    private static readonly long CacheBuster = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -46,8 +51,8 @@ public abstract class JsComponentBase : ComponentBase, IAsyncDisposable
         // "ChatInput"
         string Name = GetType().Name;
         
-        // "./UI/Input/ChatInput.razor.js"
-        return $"./{Relative}/{Name}.razor.js";
+        // "./UI/Input/ChatInput.razor.js?v=1711234567"
+        return $"./{Relative}/{Name}.razor.js?v={CacheBuster}";
     }
 
     public async ValueTask DisposeAsync()
