@@ -10,9 +10,6 @@ public partial class ChatInput : JsComponentBase
     /// <summary>메시지 전송 콜백입니다.</summary>
     [Parameter] public EventCallback<UserInput> OnSend { get; set; }
 
-    /// <summary>현재 입력 텍스트입니다.</summary>
-    private string InputText = "";
-
     /// <summary>textarea 요소 참조입니다.</summary>
     private ElementReference TextAreaRef;
     
@@ -22,6 +19,21 @@ public partial class ChatInput : JsComponentBase
     /// <summary>모드 스위처 컴포넌트 참조입니다.</summary>
     /// Ref는 ModeSwitcher를 그대로 가져와서 사용할려고
     private ModeSwitcher ModeSwitcherRef = null!;
+    
+    /// <summary>커맨드 팝업 참조입니다.</summary>
+    private CommandPopup CmdPopup = null!;
+    
+    /// <summary>textarea 바인딩 값입니다. 변경 시 커맨드 팝업을 갱신합니다.</summary>
+    /// 지금까지는 그냥 후처리 할필요없이 써도 됐는데 커맨드가 들어가서 그만....
+    private string InputText
+    {
+        get;
+        set
+        {
+            field = value;
+            CmdPopup.Update(value);
+        }
+    } = "";
 
     /// <summary>JS 모듈 로드 후 키 바인딩을 설정합니다.</summary>
     protected override async Task OnModuleLoaded()
@@ -36,6 +48,27 @@ public partial class ChatInput : JsComponentBase
     {
         ModeSwitcherRef.CycleMode();
     }
+    
+    /// <summary>팝업에서 방향키로 항목을 탐색합니다.</summary>
+    [JSInvokable]
+    public async Task PopupNavigate(int Direction) => await CmdPopup.Navigate(Direction);
+
+    /// <summary>팝업에서 현재 선택된 항목을 적용합니다.</summary>
+    [JSInvokable]
+    public void PopupSelect()
+    {
+        string? Result = CmdPopup.Select();
+
+        if (Result is not null)
+        {
+            InputText = Result;
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>팝업을 닫습니다.</summary>
+    [JSInvokable]
+    public void PopupClose() => CmdPopup.Close();
 
     /// <summary>폼 제출 시 메시지를 전송합니다.</summary>
     private async Task HandleSubmit()
