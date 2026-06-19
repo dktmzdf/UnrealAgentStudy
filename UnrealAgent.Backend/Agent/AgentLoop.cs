@@ -26,6 +26,7 @@ public sealed class AgentLoop(PromptBuilder PromptBuilder, ToolExecutor ToolExec
         // 대화 히스토리에 사용자 입력 추가
         MessageSpan CurrentMessageSpan = Session.Conversation.AddMessageSpan(Input);
         
+        
         // 에이전트 루프: 도구 실행이 필요하면 API를 반복 호출
         while (true)
         {
