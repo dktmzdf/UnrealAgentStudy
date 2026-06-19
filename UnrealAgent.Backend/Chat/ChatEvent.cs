@@ -34,6 +34,10 @@ public abstract record ChatEvent
     /// 이 프로그램의 AgentRunner에서 날라오는 시스템 메세지
     public sealed record System(string Content) : ChatEvent;
     
+    /// <summary>커맨드 메시지입니다.</summary>
+    /// 요걸로 ChatStore 및 ChatUIMessage를 조작
+    public sealed record Command(string Name, string Argument) : ChatEvent;
+
     /// <summary>스트림 종료입니다.</summary>
     public sealed record Done : ChatEvent;
 }

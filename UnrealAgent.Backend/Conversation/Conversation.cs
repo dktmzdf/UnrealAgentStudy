@@ -120,4 +120,26 @@ public class Conversation
         
         return new MessageParam { Role = Role.User, Content = ResultBlocks };
     }
+    
+    /// <summary>
+    /// 대화 내역을 초기화합니다.
+    /// </summary>
+    public void Clear()
+    {
+        MessageSpans.Clear();
+    }
+    
+    /// <summary>
+    /// 대화 히스토리를 요약 텍스트로 교체합니다.
+    /// 기존 MessageSpan을 모두 지우고, 요약을 assistant 메시지로 담은 MessageSpan 하나를 추가합니다.
+    /// </summary>
+    public void Compact(string Summary)
+    {
+        MessageSpans.Clear();
+        
+        MessageSpans.Add(new MessageSpan
+        {
+            AssistantSpans = { new AssistantSpan { AssistantBlocks = [new Block.Text(Summary)] } }
+        });
+    }
 }
