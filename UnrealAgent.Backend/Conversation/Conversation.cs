@@ -139,6 +139,8 @@ public class Conversation
         
         MessageSpans.Add(new MessageSpan
         {
+            //왜 유저가 아니라 Assistant지?
+            //왜냐면 요약본을 보낼때 유저로 보낼텐데 그전에 유저에 내용이 있으면 LLM에서 무시해버리니깐...
             AssistantSpans = { new AssistantSpan { AssistantBlocks = [new Block.Text(Summary)] } }
         });
     }
