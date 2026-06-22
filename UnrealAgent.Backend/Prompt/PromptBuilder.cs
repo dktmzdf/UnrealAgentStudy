@@ -5,6 +5,7 @@ using UnrealAgent.Backend.Core;
 using UnrealAgent.Backend.Mode;
 using UnrealAgent.Backend.Model;
 using UnrealAgent.Backend.Model.Models;
+using UnrealAgent.Backend.Skill;
 using UnrealAgent.Backend.Tool;
 
 namespace UnrealAgent.Backend.Prompt;
@@ -16,7 +17,7 @@ namespace UnrealAgent.Backend.Prompt;
 /// 대부분 클로드 코드에서 시스템 프롬프트를 가져옴
 /// 중요한점: 현시점에선 일반 사용자의 경우에는 프롬프트말고는 LLM을 조작 할 수 있는 방법이 없음. 따라서 우리는 프롬프트를 아주 세심하게 만들어야
 ///  우리가 원하는 결과를 만들수 있을거임
-public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings ModelSettings)
+public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings ModelSettings, SkillRegistry SkillRegistry)
 {
     /// <summary>빌더 체인의 각 섹션입니다. 토큰 측정 시 특정 섹션을 제외할 수 있습니다.</summary>
     [Flags]
@@ -32,6 +33,7 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
       OutputEfficiency = 1 << 5,
       ModeOverride   = 1 << 6,
       UnrealAgentMd  = 1 << 7,
+      Skills         = 1 << 8,
     }
     
     // ── API 파라미터 생성 ──
@@ -106,6 +108,14 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
         
       if (!Skip.HasFlag(Section.OutputEfficiency))
         Sb.AppendLine(OutputEfficiency());
+      
+      if (!Skip.HasFlag(Section.Skills))
+      {
+        string? Skills = SkillListing();
+            
+        if (Skills is not null)
+          Sb.AppendLine(Skills);
+      }
         
       return Sb.ToString();
     }
@@ -369,6 +379,48 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
          작성된 그대로입니다.
          
          {콘텐츠}
+         </시스템-reminder>
+         """;
+       */
+    }
+    
+    /// <summary>
+    /// 스킬 목록을 시스템 프롬프트에 포함합니다. 스킬이 없으면 null을 반환합니다.
+    /// disableModelInvocation인 스킬은 제외됩니다.
+    /// </summary>
+    private string? SkillListing()
+    {
+      string? Listing = SkillRegistry.GetSkillListingPrompt();
+      if (Listing is null)
+        return null;
+  
+      return $"""
+              <system-reminder>
+              The following skills are available for use with the skill tool:
+
+              {Listing}
+
+              /<skill-name> is shorthand for users to invoke a skill.
+              When executed, the skill gets expanded to a full prompt.
+              Use the skill tool to execute them.
+              IMPORTANT: Only use the skill tool for skills listed above — do not guess
+              or use built-in commands.
+              </system-reminder>
+              """;
+      /*
+       반품 $"""
+         <시스템 reminder>
+         다음 기술들은 기술 도구와 함께 사용할 수 있습니다:
+
+         {목록 작성 중}
+
+         /<skill 이름>은 사용자가 스킬을 호출하는 약자입니다.
+         실행되면 스킬이 전체 프롬프트로 확장됩니다.
+         기술 도구를 사용하여 실행하세요.
+         
+         //요거 안해주면 LLM이 추측해서 사용해버림
+         중요: 위에 나열된 기술에만 스킬 도구를 사용하세요 - 추측하지 마세요
+         또는 내장 명령어를 사용합니다.
          </시스템-reminder>
          """;
        */

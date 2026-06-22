@@ -7,6 +7,7 @@ using UnrealAgent.Backend.Mcp;
 using UnrealAgent.Backend.Model;
 using UnrealAgent.Backend.Model.Models;
 using UnrealAgent.Backend.Prompt;
+using UnrealAgent.Backend.Skill;
 using UnrealAgent.Backend.Tool;
 using UnrealAgent.Backend.Tool.Tools;
 using UnrealAgent.Frontend.Infrastructure;
@@ -55,6 +56,9 @@ Builder.Services.AddSingleton<CommandRegistry>();
 Builder.Services.AddSingleton<ModelRegistry>();
 Builder.Services.AddSingleton<ModelSettings>();
 
+// ── Skill 모듈 ──
+Builder.Services.AddSingleton<SkillRegistry>();
+
 // ── Agent 미들웨어 파이프라인 ──
 Builder.Services.AddSingleton<SlashCommandMiddleware>();
 
@@ -65,6 +69,9 @@ WebApplication App = Builder.Build();
 App.Services.GetRequiredService<ToolRegistry>().DiscoverTools(typeof(WebSearch).Assembly);
 App.Services.GetRequiredService<ModelRegistry>().DiscoverModels(typeof(Opus46).Assembly);
 App.Services.GetRequiredService<CommandRegistry>().DiscoverCommands(typeof(ClearCommand).Assembly);
+
+// ── 스킬 파일시스템 스캔 ──
+App.Services.GetRequiredService<SkillRegistry>().DiscoverSkills();
 
 // ── 설정 로드 ──
 App.Services.GetRequiredService<AuthConfig>().Load();

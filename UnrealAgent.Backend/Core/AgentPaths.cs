@@ -21,6 +21,8 @@ public static class AgentPaths
     /// <summary>프로젝트 레벨 설정 디렉토리 경로입니다 ({RootPath}/.unrealagent).</summary>
     public static string ConfigDir => Path.Combine(RootPath, ".unrealagent");
     
+    /// <summary>스킬 디렉토리 경로입니다 ({ConfigDir}/skills).</summary>
+    public static string SkillsDir => Path.Combine(ConfigDir, "skills");
     // ── 초기화 ──
 
     static AgentPaths()
