@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using UnrealAgent.Backend.Command;
+using UnrealAgent.Backend.Skill;
 using UnrealAgent.Frontend.Infrastructure;
 
 namespace UnrealAgent.Frontend.UI.Input;
@@ -9,9 +10,15 @@ public partial class CommandPopup : JsComponentBase
 {
     /// <summary>슬래시 커맨드를 등록·실행하는 레지스트리입니다.</summary>
     [Inject] private CommandRegistry CommandRegistry { get; set; } = null!;
+    
+    /// <summary>스킬 목록입니다.</summary>
+    [Inject] private SkillRegistry SkillRegistry { get; set; } = null!;
 
     /// <summary>등록된 슬래시 커맨드 목록입니다.</summary>
     private IReadOnlyList<CommandRegistry.CommandEntry> Commands => CommandRegistry.GetAll();
+    
+    /// <summary>사용자 전용 스킬 목록입니다.</summary>
+    private IReadOnlyList<SkillDefinition> Skills => SkillRegistry.GetUserInvocableSkills();
     
     /// <summary>팝업 표시 여부입니다.</summary>
     public bool bShowPopup { get; private set; }
@@ -53,8 +60,12 @@ public partial class CommandPopup : JsComponentBase
             .Select(C => new PopupItem(C.Name[1..], C.Description, C.Icon))
             .ToList();
         
+        List<PopupItem> SkillItems = Skills
+            .Where(S => S.Name.Contains(Query, StringComparison.OrdinalIgnoreCase))
+            .Select(S => new PopupItem(S.Name, S.Description, "auto_stories"))
+            .ToList();
         
-        FilteredItems = CommandItems;
+        FilteredItems = [..CommandItems, ..SkillItems];
         bShowPopup = FilteredItems.Count > 0;
         SelectedIndex = 0;
         
