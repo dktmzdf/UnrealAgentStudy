@@ -84,7 +84,7 @@ public sealed class SkillRegistry
     /// <summary>
     /// 슬래시 입력을 파싱하여 스킬 Instruction을 생성합니다.
     /// </summary>
-    /// 스킬 실행
+    /// 슬래시 명령으로 스킬 실행
     public string? BuildInstructionFromSlash(string SlashName)
     {
         string Name = SlashName.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries)[0].TrimStart('/');
