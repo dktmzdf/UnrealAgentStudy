@@ -23,6 +23,9 @@ public partial class ChatInput : JsComponentBase
     /// <summary>커맨드 팝업 참조입니다.</summary>
     private CommandPopup CmdPopup = null!;
     
+    /// <summary>멘션 팝업 참조입니다.</summary>
+    private MentionPopup MenPopup = null!;
+    
     /// <summary>textarea 바인딩 값입니다. 변경 시 커맨드 팝업을 갱신합니다.</summary>
     /// 지금까지는 그냥 후처리 할필요없이 써도 됐는데 커맨드가 들어가서 그만....
     private string InputText
@@ -32,6 +35,7 @@ public partial class ChatInput : JsComponentBase
         {
             field = value;
             CmdPopup.Update(value);
+            MenPopup.Update(value);
         }
     } = "";
 
@@ -69,6 +73,70 @@ public partial class ChatInput : JsComponentBase
     /// <summary>팝업을 닫습니다.</summary>
     [JSInvokable]
     public void PopupClose() => CmdPopup.Close();
+
+    // ── 멘션 팝업 ──────────────────────────────────────────────
+
+    /// <summary>멘션 팝업에서 방향키로 항목을 탐색합니다.</summary>
+    [JSInvokable]
+    public async Task MentionNavigate(int Direction) => await MenPopup.Navigate(Direction);
+
+    /// <summary>멘션 팝업에서 Enter로 최종 선택합니다.</summary>
+    [JSInvokable]
+    public void MentionSelect()
+    {
+        string? Path = MenPopup.Select();
+        if (Path is null) 
+            return;
+
+        int AtIndex = InputText.LastIndexOf('@');
+        if (AtIndex < 0) 
+            return;
+
+        InputText = InputText[..AtIndex] + Path + " ";
+        
+        StateHasChanged();
+    }
+
+    /// <summary>멘션 팝업에서 Tab으로 드릴다운/선택합니다.</summary>
+    [JSInvokable]
+    public void MentionTab()
+    {
+        string? Result = MenPopup.Tab();
+        if (Result is null) 
+            return;
+
+        int AtIndex = InputText.LastIndexOf('@');
+        if (AtIndex < 0) 
+            return;
+
+        InputText = Result.EndsWith('/')
+            ? InputText[..AtIndex] + "@" + Result
+            : InputText[..AtIndex] + Result + " ";
+        
+        StateHasChanged();
+    }
+
+    /// <summary>멘션 팝업에서 ← 키로 상위 이동합니다.</summary>
+    [JSInvokable]
+    public void MentionGoBack()
+    {
+        string? Result = MenPopup.GoBack();
+        if (Result is null) 
+            return;
+
+        int AtIndex = InputText.LastIndexOf('@');
+        if (AtIndex < 0) 
+            return;
+
+        //안녕 내가 궁금한 에셋은 @qweqwe 야
+        //위 예시에서 @만 날릴려고 InputText[..AtIndex]를 덧붙임
+        InputText = InputText[..AtIndex] + "@" + Result;
+        StateHasChanged();
+    }
+
+    /// <summary>멘션 팝업을 닫습니다.</summary>
+    [JSInvokable]
+    public void MentionClose() => MenPopup.Close();
 
     /// <summary>폼 제출 시 메시지를 전송합니다.</summary>
     private async Task HandleSubmit()

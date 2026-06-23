@@ -13,6 +13,9 @@
                 <!-- 커맨드 팝업입니다. -->
                 <CommandPopup @ref="CmdPopup" />
 
+                <!-- 멘션 팝업입니다. -->
+                <MentionPopup @ref="MenPopup" />
+
                 <!-- 텍스트 입력: oninput으로 실시간 바인딩합니다. 높이 고정, 내부 스크롤합니다. -->
                 <textarea @ref="TextAreaRef"
                           @bind="InputText"
