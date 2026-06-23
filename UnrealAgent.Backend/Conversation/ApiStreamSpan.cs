@@ -74,6 +74,10 @@ public sealed class ApiStreamSpan
     public IReadOnlyList<Block> Blocks => AssistantBlocks;
     private readonly List<Block> AssistantBlocks = [];
     
+    /// <summary>이 턴에서 API에 보낸 입력 토큰 수입니다. 컨텍스트 윈도우 사용량을 나타냅니다.</summary>
+    /// 우리가 LLM에서 결과를 받을때마다 LLM에서 토큰을 얼마나 사용했는지 카운터가 들어오니 이걸 받아서 계산하고 저장하는 변수임
+    private long InputTokens;
+    
     // ── 일반 함수들 ──
     
     /// <summary>
@@ -111,6 +115,9 @@ public sealed class ApiStreamSpan
     /// </summary>
     private ChatEvent? ProcessMessageStart(RawMessageStartEvent StartMsgEvt)
     {
+        Usage Usg = StartMsgEvt.Message.Usage;
+        InputTokens = Usg.InputTokens + (Usg.CacheReadInputTokens ?? 0) + (Usg.CacheCreationInputTokens ?? 0);
+        
         return null;
     }
     
@@ -231,6 +238,7 @@ public sealed class ApiStreamSpan
         {
             //
             AssistantBlocks = AssistantBlocks.ToList(),
+            InputTokens = InputTokens,
         };
         
         // 도구 실행 요청이 있는지 체크

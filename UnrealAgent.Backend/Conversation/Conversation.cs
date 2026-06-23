@@ -14,6 +14,10 @@ public class Conversation
     /// <summary>메시지 구간(사용자 1턴) 목록입니다.</summary>
     private readonly List<MessageSpan> MessageSpans = [];
     
+    /// <summary>마지막 AssistantSpan의 입력 토큰 수입니다. 현재 컨텍스트 윈도우 사용량을 나타냅니다.</summary>
+    public long ContextTokens => MessageSpans.SelectMany(E => E.AssistantSpans).LastOrDefault()?.InputTokens ?? 0;
+
+    
     /// <summary>MessageSpan을 추가하고 반환합니다.</summary>
     /// 대화의 시작은 유저가 입력한걸 보내는것 부터 시작함으로 MessageSpan의 생성은 유저 Input이 가장 먼저 옴
     public MessageSpan AddMessageSpan(UserInput Input)
