@@ -10,6 +10,9 @@ public partial class Chat : IAsyncDisposable
     /// <summary>에이전트 실행 서비스입니다.</summary>
     [Inject] private AgentRunner AgentRunner { get; set; } = null!;
 
+    /// <summary>에이전트 세션입니다.</summary>
+    [Inject] private AgentSession AgentSession { get; set; } = null!;
+
     /// <summary>설정 패널 표시 여부입니다.</summary>
     private bool bShowSettings;
 

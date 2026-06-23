@@ -9,7 +9,10 @@ public partial class ChatInput : JsComponentBase
 {
     /// <summary>메시지 전송 콜백입니다.</summary>
     [Parameter] public EventCallback<UserInput> OnSend { get; set; }
-
+    
+    /// <summary>현재 컨텍스트 토큰 수입니다. TokenMeter에 전달합니다.</summary>
+    [Parameter] public long ContextTokens { get; set; }
+    
     /// <summary>textarea 요소 참조입니다.</summary>
     private ElementReference TextAreaRef;
     
