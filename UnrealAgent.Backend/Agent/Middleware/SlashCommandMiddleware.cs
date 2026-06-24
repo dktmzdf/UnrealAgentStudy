@@ -16,15 +16,6 @@ public sealed class SlashCommandMiddleware(CommandRegistry CommandRegistry, Skil
 {
     public override async IAsyncEnumerable<ChatEvent> InvokeAsync(UserInput Input, AgentSession Session, [EnumeratorCancellation] CancellationToken Ct)
     {
-        //아무것도 없으면 다음단계로 바로 넘겨버림 리포트할것
-        if (string.IsNullOrEmpty(Input.Text))
-        {
-            await foreach (ChatEvent Evt in Next(Input, Session, Ct))
-                yield return Evt;
-            
-            yield break;
-        }
-        
         // 1. 커맨드 우선 확인 (단락 실행)
         if (Input.Text.StartsWith('/'))
         {

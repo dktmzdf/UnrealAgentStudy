@@ -77,6 +77,8 @@ public sealed class SkillRegistry
     /// </summary>
     public bool HasSkillSlash(string SlashName)
     {
+        if (string.IsNullOrEmpty(SlashName)) return false;
+        
         string Name = SlashName.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries)[0].TrimStart('/');
         return Skills.ContainsKey(Name);
     }
