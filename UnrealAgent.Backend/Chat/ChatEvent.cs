@@ -8,7 +8,8 @@ namespace UnrealAgent.Backend.Core;
 public abstract record ChatEvent
 {
     /// <summary>사용자 메시지입니다. </summary>
-    public sealed record User(string Content) : ChatEvent;
+    /// 이미지도 인풋으로 넣음
+    public sealed record User(string Content,  string? ImageMediaType = null, string? ImageBase64 = null) : ChatEvent;
     
     /// <summary>Claude의 텍스트 응답입니다.</summary>
     public sealed record Assistant(string Content) : ChatEvent;

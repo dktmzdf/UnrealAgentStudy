@@ -29,6 +29,10 @@ public partial class ChatInput : JsComponentBase
     /// <summary>멘션 팝업 참조입니다.</summary>
     private MentionPopup MenPopup = null!;
     
+    /// <summary>이미지 첨부 컴포넌트 참조입니다. 첫 렌더 전에는 null입니다.</summary>
+    /// 이미지를 첨부하기전까지는 존재하지않는데 사용자가 이미지를 넣을수도 있고 안넣을수도 있어서 null check를 해야됨
+    private ImagePicker? ImagePickerRef;
+    
     /// <summary>textarea 바인딩 값입니다. 변경 시 커맨드 팝업을 갱신합니다.</summary>
     /// 지금까지는 그냥 후처리 할필요없이 써도 됐는데 커맨드가 들어가서 그만....
     private string InputText
@@ -145,11 +149,18 @@ public partial class ChatInput : JsComponentBase
     private async Task HandleSubmit()
     {
         string Trimmed = InputText.Trim();
+        bool bHasImage = ImagePickerRef?.ImageBase64 is not null;
 
-        if (string.IsNullOrEmpty(Trimmed))
+        if (string.IsNullOrEmpty(Trimmed) && !bHasImage)
             return;
 
+        UserInput Input = new(Trimmed, ImagePickerRef?.ImageMediaType, ImagePickerRef?.ImageBase64);
+
         InputText = "";
-        await OnSend.InvokeAsync(Trimmed);
+        
+        if (ImagePickerRef is not null)
+            await ImagePickerRef.Clear();
+        
+        await OnSend.InvokeAsync(Input);
     }
 }

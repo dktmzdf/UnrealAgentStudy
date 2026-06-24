@@ -65,11 +65,24 @@ public class Conversation
     /// </summary>
     private static MessageParam ConvertUserInput(UserInput Input)
     {
-        List<ContentBlockParam> Blocks = new List<ContentBlockParam>();
+        //이미지는 여러개를 보낼수있어서...
+        List<ContentBlockParam> Blocks = [];
+
+        // 이미지 블록을 먼저 추가 Claude가 이미지를 먼저 인식하도록
+        if (Input.bHasImage)
+        {
+            //ImageBlockParam API는 클로드에서 만듬
+            Blocks.Add(new ImageBlockParam
+            {
+                Source = new Base64ImageSource { MediaType = Input.ImageMediaType!, Data = Input.ImageBase64! }
+            });
+        }
         
-        if (!string.IsNullOrWhiteSpace(Input.Text))
-            Blocks.Add(new TextBlockParam { Text = Input.Text });
-        
+        // 텍스트 추가
+        // 문제가 지금 이미지만 덜렁 보내면 에러가 나기 때문에 더미를 붙임 리포트할것
+        if(Input.bHasImage && string.IsNullOrEmpty(Input.Text)) Blocks.Add(new TextBlockParam { Text = "Check Image" });
+        else Blocks.Add(new TextBlockParam { Text = Input.Text });
+
         return new MessageParam { Role = Role.User, Content = Blocks };
     }
 

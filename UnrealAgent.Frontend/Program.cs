@@ -25,6 +25,11 @@ Builder.WebHost.UseStaticWebAssets();
 // ── Blazor 서비스 등록 (Razor 컴포넌트 + 서버 측 인터랙티브 모드) ──
 Builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 
+// ── SignalR 메시지 크기 제한 (이미지 Base64 전송을 위해 30MB로 확장) ──
+//이걸 안해주면 이미지 기본적인 크기때문에 입력 자체를 무시해버림(기본 사이즈는 10KB임)
+//실제 구현에선 좀 다르게 구현해야됨
+Builder.Services.AddSignalR(Options => Options.MaximumReceiveMessageSize = 30 * 1024 * 1024);
+
 // ── HTTP 클라이언트 등록 (외부 API 호출용) ──
 Builder.Services.AddHttpClient("OAuth", C => C.Timeout = TimeSpan.FromSeconds(30));
 Builder.Services.AddHttpClient("WebFetch");

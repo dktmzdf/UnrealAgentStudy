@@ -50,7 +50,7 @@ public sealed class AgentRunner(AgentSession Session) : BackgroundService
     {
         // 사용자 메세지 UI를 위해 추가
         //아무리 생각해도 UI 리프레쉬를 위해 여기가 코드 박는건 아닌것 같은데
-        await DispatchEventAsync(new ChatEvent.User(Input.Text));
+        await DispatchEventAsync(new ChatEvent.User(Input.Text, Input.ImageMediaType, Input.ImageBase64));
         
         MessageQueue.Enqueue(Input);
         //시그널을 깨운다
