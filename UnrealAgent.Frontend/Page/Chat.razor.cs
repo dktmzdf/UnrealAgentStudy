@@ -27,6 +27,9 @@ public partial class Chat : IAsyncDisposable
 
     /// <summary>현재 대기 중인 권한 요청입니다.</summary>
     private ChatEvent.ToolPermissionRequest? PendingPermission;
+    
+    /// <summary>선택된 팀원 포트입니다. null이면 리더 탭입니다.</summary>
+    private int? SelectedTeammatePort;
 
 
     //UI로딩이 완료된 이후 바로 호출되는 함수 언리얼 BeginPlay와 같음

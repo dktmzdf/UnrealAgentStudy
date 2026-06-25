@@ -94,6 +94,9 @@ App.Services.GetRequiredService<CommandRegistry>().DiscoverCommands(typeof(Clear
 // ── 스킬 파일시스템 스캔 ──
 App.Services.GetRequiredService<SkillRegistry>().DiscoverSkills();
 
+// ── 팀 인자 파싱 (팀원 모드일 때 TeamName, AgentName, ParentPid 설정) ──
+App.Services.GetRequiredService<AgentSession>().Team.ParseArgs(args);
+
 // ── 설정 로드 ──
 App.Services.GetRequiredService<AuthConfig>().Load();
 App.Services.GetRequiredService<ModelSettings>().Load();
@@ -124,6 +127,22 @@ App.Services.GetRequiredService<ModelSettings>().Load();
             Console.WriteLine($"[MCP] {Name} 연결 d 실패: {Ex.Message}");
         }
     }
+}
+
+// ── 팀원 모드: iframe 임베딩 허용 ──
+//우리는 로컬에서만 쓸거지요...
+if (App.Services.GetRequiredService<AgentSession>().Team.ParentPid is not null)
+{
+    App.Use(async (HttpContext Context, Func<Task> Next) =>
+    {
+        Context.Response.OnStarting(() =>
+        {
+            Context.Response.Headers.Remove("X-Frame-Options");
+            Context.Response.Headers["Content-Security-Policy"] = "frame-ancestors http://localhost:*";
+            return Task.CompletedTask;
+        });
+        await Next();
+    });
 }
 
 // ── 미들웨어 파이프라인 ──
