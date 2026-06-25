@@ -88,7 +88,7 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
       StringBuilder Sb = new();
         
       if (!Skip.HasFlag(Section.Identity))
-        Sb.AppendLine(Identity());
+        Sb.AppendLine(Identity(Session));
         
       if (!Skip.HasFlag(Section.System))
         Sb.AppendLine(System());
@@ -135,21 +135,40 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
     // 기본적으로 클로드 코드에서 쓰는 시스템 프롬프트를 가져옴
     // 어쩔수 없는 이유로 영어를 훨씬 잘 이해함
     
+  
     /// <summary>
     /// AI 어시스턴트의 역할과 핵심 규칙을 정의합니다.
     /// </summary>
-    private static string Identity() => """
-                                        You are UnrealAgent, an AI assistant that controls Unreal Editor.
+    private static string Identity(AgentSession? Session)
+    {
+      string Base = """
+                    You are UnrealAgent, an AI assistant that controls Unreal Editor.
 
-                                        You are an interactive agent that helps users with Unreal Engine level design,
-                                        asset management, and editor automation tasks. Use the instructions below and
-                                        the tools available to you to assist the user.
+                    You are an interactive agent that helps users with Unreal Engine level design,
+                    asset management, and editor automation tasks. Use the instructions below and
+                    the tools available to you to assist the user.
 
-                                        IMPORTANT: You must NEVER guess actor names, asset paths, or property values.
-                                        Always query the current state first.
-                                        IMPORTANT: Before deleting assets or making bulk destructive changes (100+
-                                        actors, project settings), always confirm with the user first.
-                                        """;
+                    IMPORTANT: You must NEVER guess actor names, asset paths, or property values.
+                    Always query the current state first.
+                    IMPORTANT: Before deleting assets or making bulk destructive changes (100+
+                    actors, project settings), always confirm with the user first.
+                    """;
+
+      if (Session?.Team.ParentPid is null)
+        return Base;
+
+      //이거 안박으면 각 팀원이 죄다 리더인줄 알아서 팀원들이 지멋대로함
+      return Base + $"""
+
+                     ## Team Role
+                     You are a TEAMMATE named "{Session.Team.AgentName}" in team "{Session.Team.TeamName}".
+                     You are NOT the leader. You were spawned to perform a specific task.
+                     - Focus on the task given in your first message.
+                     - Report your results back to the leader using the team tool (action: "message", recipient: "leader").
+                     - You can only use "message", "broadcast", and "status" actions in the team tool.
+                     - Do NOT create teams, spawn teammates, or shut down other teammates.
+                     """;
+    }
     
     /// <summary>
     /// 시스템 레벨 동작 규칙을 정의합니다.
@@ -443,21 +462,32 @@ public sealed class PromptBuilder(ToolRegistry ToolRegistry, ModelSettings Model
 /*
  // ── 시스템 프롬프트 ──
    
-   /// <summary>
-   /// AI 어시스턴트의 역할과 핵심 규칙을 정의합니다.
-   /// </summary>
-   개인 정적 문자열 Identity() => ""
-                                       당신은 언리얼 에디터를 제어하는 AI 비서인 언리얼에이전트입니다.
+  문자열 베이스 = """
+                 당신은 언리얼 에디터를 제어하는 AI 비서인 언리얼에이전트입니다.
 
-                                       당신은 언리얼 엔진 수준의 디자인을 사용하는 사용자를 돕는 인터랙티브 에이전트입니다,
-                                       자산 관리 및 편집기 자동화 작업. 아래 지침을 사용하여
-                                       사용자를 돕기 위해 사용할 수 있는 도구들.
+                 당신은 언리얼 엔진 수준의 디자인을 사용하는 사용자를 돕는 인터랙티브 에이전트입니다,
+                 자산 관리 및 편집기 자동화 작업. 아래 지침을 사용하여
+                 사용자를 돕기 위해 사용할 수 있는 도구들.
 
-                                       중요: 배우의 이름, 자산 경로 또는 자산 가치를 절대 추측해서는 안 됩니다.
-                                       항상 현재 상태를 먼저 문의하세요.
-                                       중요: 자산을 삭제하거나 대량 파괴적인 변경을 하기 전에 (100)+
-                                       배우, 프로젝트 설정), 항상 먼저 사용자에게 확인합니다.
-                                       """;
+                 중요: 배우의 이름, 자산 경로 또는 자산 가치를 절대 추측해서는 안 됩니다.
+                 항상 현재 상태를 먼저 문의하세요.
+                 중요: 자산을 삭제하거나 대량 파괴적인 변경을 하기 전에 (100)+
+                 배우, 프로젝트 설정), 항상 먼저 사용자에게 확인합니다.
+                 """;
+
+   (Session.Team.ParentPid가 null인 경우)
+     반환 기지;
+
+   반품 기준 + $"""
+
+                  ## 팀 역할
+                  당신은 팀 "{Session.Team.AgentName}"에서 "{Session.Team.AgentName}"이라는 이름의 팀원입니다.
+                  당신은 리더가 아닙니다. 당신은 특정 임무를 수행하기 위해 태어난 존재입니다.
+                  - 첫 번째 메시지에서 주어진 과제에 집중하세요.
+                  - 팀 도구(행동: "메시지", 수신자: "리더")를 사용하여 결과를 리더에게 보고하세요.
+                  - 팀 도구에서는 "메시지", "방송", 그리고 "상태" 동작만 사용할 수 있습니다.
+                  - 팀을 만들거나 팀원을 스폰하거나 다른 팀원을 종료하지 마세요.
+                  """;
    
    /// <summary>
    /// 시스템 레벨 동작 규칙을 정의합니다.

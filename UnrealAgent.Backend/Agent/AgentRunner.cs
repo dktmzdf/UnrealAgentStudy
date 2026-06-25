@@ -1,7 +1,9 @@
+using System.Diagnostics;
 using Microsoft.Extensions.Hosting;
 using UnrealAgent.Backend.Chat;
 using UnrealAgent.Backend.Conversation;
 using UnrealAgent.Backend.Core;
+using UnrealAgent.Backend.Team;
 
 namespace UnrealAgent.Backend.Agent;
 
@@ -11,7 +13,7 @@ namespace UnrealAgent.Backend.Agent;
 /// Store 수정은 직접 하지 않고 OnChatEvent를 통해 UI 스레드에서 실행합니다.
 /// </summary>
 /// 백그라운드에서 돌리기 위해 BackgroundService 상속
-public sealed class AgentRunner(AgentSession Session) : BackgroundService
+public sealed class AgentRunner(AgentSession Session, IHostApplicationLifetime Lifetime) : BackgroundService
 {
     /// <summary>반응형 상태 관리자입니다.</summary>
     public ChatStore Store { get; } = new();
@@ -34,9 +36,19 @@ public sealed class AgentRunner(AgentSession Session) : BackgroundService
     {
         while (!Ct.IsCancellationRequested)
         {
-            // 시그널 대기 — EnqueueMessage 메시지 도착 시 해제
-            //어디선가 시그널을 울릴때까지 무한정 대기
-            await Signal.WaitAsync(Ct);
+            // 시그널 대기 — 사용자 입력 시 즉시, 아니면 3초마다 메일박스 확인
+            await Task.WhenAny(Signal.WaitAsync(Ct), Task.Delay(3000, Ct));
+            
+            // 부모 프로세스 생존 확인 (팀원일 때만)
+            CheckParentAlive();
+            
+            // 메일박스 폴링 (팀 모드일 때만)
+            await DrainMailbox();
+            
+            // 큐에 아무것도 없으면 다시 대기
+            if (MessageQueue.Count == 0) 
+                continue;
+
             
             // 메시지 큐를 순차 처리합니다.
             await DrainQueue();
@@ -93,5 +105,47 @@ public sealed class AgentRunner(AgentSession Session) : BackgroundService
         //UI 미로딩이면 일단 저장해놓음 근데 UI 미로딩상태면 일단 끝내야하는거 아닌가...?
         Store.Process(Evt);
         return Task.CompletedTask;
+    }
+    
+    /// <summary>
+    /// 메일박스에서 메시지를 읽어 큐에 추가합니다.
+    /// </summary>
+    private async Task DrainMailbox()
+    {
+        if (Session.Team.TeamName is null)
+            return;
+
+        string MailboxDir = AgentPaths.GetMailboxDir(Session.Team.TeamName);
+        List<TeamMessage> Messages = await Mailbox.TakeAllAsync(MailboxDir, Session.Team.AgentName);
+
+        foreach (TeamMessage Msg in Messages)
+        {
+            if (Msg is { Type: MessageType.Command, Content: "shutdown" })
+            {
+                Lifetime.StopApplication();
+                return;
+            }
+
+            MessageQueue.Enqueue(new UserInput($"[{Msg.From}]: {Msg.Content}"));
+        }
+    }
+    
+    /// <summary>
+    /// 부모 프로세스가 종료되었으면 자신도 종료합니다.
+    /// </summary>
+    private void CheckParentAlive()
+    {
+        if (Session.Team.ParentPid is not { } Pid)
+            return;
+
+        try
+        {
+            //프로세스를 가져와보고 없으면 죽은거니 자기자신도 죽자
+            Process.GetProcessById(Pid);
+        }
+        catch (ArgumentException)
+        {
+            Lifetime.StopApplication();
+        }
     }
 }
