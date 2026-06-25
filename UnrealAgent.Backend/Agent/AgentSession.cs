@@ -16,6 +16,9 @@ public sealed class AgentSession(AgentLoop Loop, SlashCommandMiddleware SlashCom
     /// <summary>이 세션의 대화 히스토리입니다.</summary>
     public Conversation.Conversation Conversation { get; } = new();
     
+    /// <summary>팀 정보입니다.</summary>
+    public Team.Team Team { get; } = new();
+    
     /// <summary>이 세션의 도구 실행 권한 엔진입니다.</summary>
     public PermissionEngine PermissionEngine { get; } = new();
 

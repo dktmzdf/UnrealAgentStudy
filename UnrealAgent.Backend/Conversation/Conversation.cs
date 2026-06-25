@@ -82,7 +82,7 @@ public class Conversation
         // 문제가 지금 이미지만 덜렁 보내면 에러가 나기 때문에 더미를 붙임 리포트할것
         if(Input.bHasImage && string.IsNullOrEmpty(Input.Text)) Blocks.Add(new TextBlockParam { Text = "Check Image" });
         else Blocks.Add(new TextBlockParam { Text = Input.Text });
-
+        
         return new MessageParam { Role = Role.User, Content = Blocks };
     }
 
