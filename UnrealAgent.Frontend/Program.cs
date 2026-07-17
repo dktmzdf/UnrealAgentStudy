@@ -11,6 +11,7 @@ using UnrealAgent.Backend.Skill;
 using UnrealAgent.Backend.Token;
 using UnrealAgent.Backend.Tool;
 using UnrealAgent.Backend.Tool.Tools;
+using UnrealAgent.Frontend.Api;
 using UnrealAgent.Frontend.Infrastructure;
 
 
@@ -151,6 +152,9 @@ App.UseAntiforgery();
 
 // ── Blazor 엔드포인트 (Razor 컴포넌트 라우팅 + 서버 렌더 모드 적용) ──
 App.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+
+// ── 유니티 에디터 채팅 창용 HTTP API ──
+App.MapChatApi();
 
 // ── 서버 실행 (요청 수신 대기 시작) - http://localhost:55558/ ──
 App.Run();
