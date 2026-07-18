@@ -29,6 +29,12 @@ public static class ChatApi
 
     public static void MapChatApi(this WebApplication App)
     {
+        // ── 헬스 체크 ──
+        // 유니티가 "떠 있나 / 우리 뇌가 맞나 / PID가 뭔가"를 싸게 물어보는 곳.
+        // Blazor GET / 은 무겁고 우리 것인지 구분이 안 돼서 따로 둔다.
+        App.MapGet("/api/health", () =>
+            Results.Ok(new { ok = true, name = "unrealagent", pid = Environment.ProcessId }));
+
         // ── 프롬프트 전송 ──
         App.MapPost("/api/chat", async (SendRequest Req, AgentRunner Runner) =>
         {
