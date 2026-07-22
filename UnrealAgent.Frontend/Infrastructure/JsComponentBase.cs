@@ -57,14 +57,13 @@ public abstract class JsComponentBase : ComponentBase, IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        // try
-        // {
-        //     await Module.DisposeAsync();
-        // }
-        // catch (JSDisconnectedException)
-        // {
-        //     // 회선이 이미 끊긴 경우 무시합니다.
-        // }
-        await Module.DisposeAsync();
+        try
+        {
+            await Module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+            // 회선이 이미 끊긴 경우 무시합니다.
+        }
     }
 }
